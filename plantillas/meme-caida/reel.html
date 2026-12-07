@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:#000}
+svg{display:block}
+text{font-family:Poppins,sans-serif}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NAVY='#0A273E',DARK='#0E6834',LIGHT='#84B334';
+const S=document.getElementById('s');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+
+// Personaje plano. Origen en la cadera. ang en grados.
+function person(o){
+  const {x,y,rot=0,legL=0,legR=0,armL=0,armR=0,shirt='#E8792B',pants='#3B4A5A',skin='#E9B48A',hair='#2B2B2B',face='neutral',scale=1,extra=''}=o;
+  const leg=(a,c)=>`<g transform="rotate(${a})"><rect x="-17" y="0" width="34" height="185" rx="17" fill="${c}"/><ellipse cx="10" cy="188" rx="30" ry="15" fill="#222"/></g>`;
+  const arm=(a)=>`<g transform="translate(0,-175) rotate(${a})"><rect x="-14" y="0" width="28" height="150" rx="14" fill="${shirt}"/><circle cx="0" cy="155" r="17" fill="${skin}"/></g>`;
+  let mouth='';
+  if(face==='neutral')mouth=`<path d="M-18 22 Q0 30 18 22" stroke="#5a2e1e" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  if(face==='ouch')mouth=`<ellipse cx="0" cy="26" rx="13" ry="16" fill="#5a2e1e"/>`;
+  if(face==='smile')mouth=`<path d="M-24 16 Q0 44 24 16 Z" fill="#5a2e1e"/>`;
+  const eyes=face==='ouch'
+    ?`<path d="M-30 -14 l14 10 M-30 -4 l14 -10 M16 -14 l14 10 M16 -4 l14 -10" stroke="#222" stroke-width="5" stroke-linecap="round"/>`
+    :`<circle cx="-22" cy="-6" r="7" fill="#222"/><circle cx="22" cy="-6" r="7" fill="#222"/>`;
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${scale})">
+    ${leg(legL,pants)}${leg(legR,pants)}
+    ${arm(armL)}
+    <rect x="-55" y="-215" width="110" height="225" rx="40" fill="${shirt}"/>
+    <g transform="translate(0,-285)"><circle r="66" fill="${skin}"/><path d="M-66 -8 Q-60 -78 0 -74 Q62 -78 66 -8 Q40 -44 0 -42 Q-40 -44 -66 -8Z" fill="${hair}"/>${eyes}${mouth}</g>
+    ${arm(armR)}${extra}
+  </g>`;
+}
+function caption(txt,y,size=74){
+  return `<text x="540" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="#fff" stroke="#000" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+}
+
+function scene1(t){
+  // Calle neutra, tipo vídeo grabado con el móvil
+  let shake=0;
+  if(t>4.25&&t<4.9)shake=Math.sin(t*90)*14*(1-seg(t,4.25,4.9));
+  let svg=`<g transform="translate(${shake},${shake*0.6})">
+  <rect x="-40" y="-40" width="1160" height="2000" fill="#cfdde6"/>
+  <rect x="-40" y="0" width="1160" height="900" fill="url(#sky)"/>
+  <g fill="#9fb3a0"><circle cx="160" cy="820" r="170"/><circle cx="380" cy="760" r="210"/><circle cx="880" cy="800" r="200"/></g>
+  <rect x="-40" y="930" width="1160" height="40" fill="#8d9aa3"/>
+  <rect x="-40" y="970" width="1160" height="1000" fill="#b9ab96"/>
+  <rect x="-40" y="970" width="1160" height="12" fill="#a39580"/>
+  <ellipse cx="610" cy="1470" rx="270" ry="70" fill="#7c6a52"/>
+  <ellipse cx="610" cy="1462" rx="250" ry="56" fill="#93836a"/>
+  <ellipse cx="560" cy="1452" rx="120" ry="14" fill="#c9d6dc" opacity=".45"/>`;
+  // Movimiento del personaje
+  let x,y,rot=0,legL=0,legR=0,armL=10,armR=-10,face='neutral';
+  const GY=1280;
+  if(t<2.6){const k=seg(t,0,2.6);x=lerp(-120,260,k);y=GY+Math.abs(Math.sin(t*9))*-10;const sw=Math.sin(t*9)*28;legL=sw;legR=-sw;armL=-sw;armR=sw;}
+  else if(t<3.2){x=260;const k=ease(seg(t,2.6,3.2));y=GY+40*k;legL=-25*k;legR=25*k;armL=-50*k;armR=-50*k;}
+  else if(t<4.25){const k=seg(t,3.2,4.25);x=lerp(260,600,k);y=GY+40-Math.sin(k*Math.PI)*260+ (k>0.85?(k-0.85)*300:0);legL=-40;legR=40;armL=-150;armR=-150;}
+  else if(t<4.9){const k=ease(seg(t,4.25,4.9));x=lerp(600,640,k);y=lerp(GY+45,1420,k);rot=lerp(0,-100,k);legL=lerp(-40,-70,k);legR=lerp(40,-20,k);armL=lerp(-150,-200,k);armR=lerp(-150,-40,k);face='ouch';}
+  else{x=640;y=1420;rot=-100+Math.sin(t*3)*2;legL=-70;legR=-20;armL=-200;armR=-40;face='ouch';}
+  svg+=person({x,y,rot,legL,legR,armL,armR,face});
+  // Salpicadura
+  if(t>4.25&&t<5.6){const k=seg(t,4.25,5.6);for(let i=0;i<16;i++){const a=Math.PI*(0.1+0.8*i/15);const v=420+((i*37)%5)*60;const px=620+Math.cos(a)*v*k*(i%2?1:-1)*0.9;const py=1440-Math.sin(a)*v*k*1.2+900*k*k;svg+=`<circle cx="${px}" cy="${py}" r="${14-k*8}" fill="#7c6a52" opacity="${1-k}"/>`;}}
+  // Estrellitas del mareo
+  if(t>5){for(let i=0;i<3;i++){const a=t*4+i*2.1;svg+=`<text x="${420+Math.cos(a)*70}" y="${1330+Math.sin(a)*24}" font-size="44" text-anchor="middle">⭐</text>`;}}
+  svg+=`</g>`;
+  // Texto de suspense (estilo vídeo viral)
+  if(t<4.4)svg+=caption('¿Crees que lo consigue?',520);
+  // Marca de "grabado con el móvil"
+  svg+=`<circle cx="70" cy="90" r="12" fill="#e53935" opacity="${Math.sin(t*6)>0?1:.25}"/>`;
+  return svg;
+}
+
+function scene2(t){
+  const k=t-7.0;
+  let svg=`<rect width="1080" height="1920" fill="${NAVY}"/>
+  <rect y="1360" width="1080" height="560" fill="#d9dfd6"/>
+  <g stroke="#c4ccc0" stroke-width="4">${Array.from({length:9},(_,i)=>`<line x1="${i*135}" y1="1360" x2="${i*135-80}" y2="1920"/>`).join('')}<line x1="0" y1="1560" x2="1080" y2="1560"/><line x1="0" y1="1760" x2="1080" y2="1760"/></g>
+  <rect x="140" y="430" width="800" height="250" rx="34" fill="#fff"/>
+  <image href="../../img/logo.png" x="190" y="470" width="700" height="154"/>
+  <rect x="0" y="1340" width="1080" height="20" fill="${LIGHT}"/>`;
+  const wave=Math.sin(k*7)*18;
+  // Personaje de MP recostado sobre el codo, tranquilo, mostrando la factura
+  const hx=580,hy=1470,R=-60;
+  svg+=`<g transform="translate(${hx},${hy}) scale(1.3) translate(${-hx},${-hy})">`;
+  const hand=[hx-74,hy-222];
+  svg+=person({x:hx,y:hy,rot:R,legL:-30,legR:-38,armL:60,armR:-90+wave*0.4,face:'smile',shirt:DARK,pants:NAVY,skin:'#d9a37c',hair:'#3a2a1e'});
+  const bob=Math.sin(k*3)*6;
+  svg+=`<g transform="translate(${hand[0]+20},${hand[1]-310+bob}) rotate(-6)">
+    <rect x="-130" y="0" width="260" height="330" rx="18" fill="#fff" stroke="${DARK}" stroke-width="7"/>
+    <rect x="-100" y="30" width="130" height="16" rx="8" fill="#c9d3cc"/><rect x="-100" y="62" width="200" height="13" rx="6" fill="#e1e7e2"/><rect x="-100" y="88" width="170" height="13" rx="6" fill="#e1e7e2"/>
+    <text x="0" y="215" text-anchor="middle" font-size="84" font-weight="700" fill="${DARK}">−21 %</text>
+    <text x="0" y="268" text-anchor="middle" font-size="26" font-weight="600" fill="${NAVY}">en su factura</text>
+  </g>
+  <circle cx="${hand[0]}" cy="${hand[1]+8}" r="17" fill="#d9a37c"/></g>`;
+  if(k<2.2)svg+=caption('Él no lo consiguió…',300,78);
+  else{
+    svg+=caption('Este restaurante, sí:',250,70);
+    svg+=caption('−21 % en su factura',340,80);
+  }
+  svg+=`<text x="540" y="1860" text-anchor="middle" font-size="30" font-weight="600" fill="${NAVY}" opacity=".75">Caso real · restaurante 3.0TD · agosto 2026</text>`;
+  return svg;
+}
+
+function scene3(t){
+  const k=ease(seg(t,11.5,12.1));
+  return `<rect width="1080" height="1920" fill="${LIGHT}"/>
+  <g transform="translate(540,760) scale(${0.85+0.15*k})" opacity="${k}">
+    <rect x="-420" y="-120" width="840" height="240" rx="36" fill="#fff"/>
+    <image href="../../img/logo.png" x="-370" y="-81" width="740" height="163"/>
+  </g>
+  <text x="540" y="1040" text-anchor="middle" font-size="76" font-weight="700" fill="${NAVY}" opacity="${k}">Estudio de tu</text>
+  <text x="540" y="1130" text-anchor="middle" font-size="76" font-weight="700" fill="${NAVY}" opacity="${k}">factura gratis</text>
+  <text x="540" y="1210" text-anchor="middle" font-size="36" font-weight="400" fill="${NAVY}" opacity="${k}">Más de 30 comercializadoras · Toda España</text>
+  <g opacity="${seg(t,12.1,12.6)}"><rect x="100" y="1330" width="880" height="130" rx="65" fill="${NAVY}"/>
+  <text x="540" y="1412" text-anchor="middle" font-size="42" font-weight="700" fill="#fff">Mándanos tu factura por WhatsApp</text>
+  <text x="540" y="1540" text-anchor="middle" font-size="42" font-weight="600" fill="${NAVY}">+34 611 82 96 61</text></g>`;
+}
+
+window.render=function(t){
+  let body;
+  if(t<7.0)body=scene1(t);else if(t<11.5)body=scene2(t);else body=scene3(t);
+  S.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c8de"/><stop offset="1" stop-color="#dfe9ee"/></linearGradient></defs>`+body;
+};
+render(0);
+</script>
+</body></html>
