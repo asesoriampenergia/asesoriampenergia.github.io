@@ -164,6 +164,26 @@ footer a:hover{color:var(--dark)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.fill{transition:none}html{scroll-behavior:auto}.bolt,.spark,.flash{display:none}}
 @media (max-width:980px){nav{display:none}.hero .wrap,.case,.collab{grid-template-columns:1fr}.bill{margin:10px auto 0;transform:none}.why,.steps,.who{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){section{padding:64px 0}.why,.steps,.who,.grid{grid-template-columns:1fr}.collab{padding:32px 24px}header .logo img{height:34px}header .btn span{display:none}header .btn{padding:11px 14px}.bolt .core{stroke-width:2.5}}
+
+/* Franja de cifras reales */
+.stats{background:var(--navy);color:#fff;padding:56px 0;position:relative;z-index:1}
+.stats .row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stats .st{border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:28px 28px 24px;background:rgba(255,255,255,.04)}
+.stats .big{font-size:56px;font-weight:700;line-height:1;color:var(--light)}
+.stats b{display:block;font-size:18px;margin:12px 0 6px}
+.stats .lbl{display:inline-block;margin-top:6px;background:#fff;color:var(--dark);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.stats p{color:rgba(255,255,255,.78);font-size:14.5px;margin:0}
+@media (max-width:620px){.stats .row2{grid-template-columns:1fr}.stats .big{font-size:46px}}
+/* Aviso de cookies */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(10,39,62,.18);padding:18px 20px;font-size:14.5px;line-height:1.5;display:none}
+.ck.on{display:block}
+.ck p{margin:0 0 12px}
+.ck a{color:var(--dark);font-weight:600}
+.ck .ckb{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{font:inherit;font-weight:600;border-radius:999px;padding:9px 18px;cursor:pointer;border:2px solid var(--dark)}
+.ck .yes{background:var(--dark);color:#fff}
+.ck .no{background:#fff;color:var(--dark)}
+.cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -210,6 +230,13 @@ footer a:hover{color:var(--dark)}
     <small>Simulación del 9/10/2026 sobre la factura real del cliente, IVA incluido.</small>
   </div>
 </div></div>
+
+<section class="stats" aria-label="Resultados reales"><div class="wrap">
+  <div class="row2">
+    <div class="st rv"><div class="big">10–50&nbsp;%</div><b>de ahorro en la factura de nuestros clientes con tarifa 2.0TD</b><p>Hogares y pequeños negocios. Lo que ahorra cada uno depende de su consumo y de su contrato actual.</p><span class="lbl">Resultados reales · según cada caso</span></div>
+    <div class="st rv"><div class="big">−21&nbsp;%</div><b>en la factura de un restaurante con tarifa 3.0TD</b><p>323,25 € menos en su factura de agosto de 2026, con el mismo consumo y la misma potencia.</p><span class="lbl">Caso real</span></div>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <div class="why">
@@ -316,6 +343,8 @@ footer a:hover{color:var(--dark)}
     <a href="#colaboradores">Colaboradores</a>
     <a href="#faq">Preguntas</a>
     <a href="https://www.instagram.com/asesoriamp_energia/" target="_blank" rel="noopener">Instagram</a>
+    <a href="cookies.html" class="ckx" hidden>Cookies</a>
+    <button type="button" class="cklink ckx" id="ckOpen" hidden>Configurar cookies</button>
   </div>
   <span>© 2026 Asesoría MP Energía · Toda España</span>
 </div></footer>
@@ -370,6 +399,48 @@ document.documentElement.classList.add('js');
   addEventListener('scroll',kick,{passive:true});
   addEventListener('resize',function(){build();draw();kick();});
   build();kick();
+})();
+</script>
+<div class="ck" id="ck" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies de analítica (Microsoft Clarity) para saber qué partes de la web interesan más y mejorarla: zonas leídas, clics y desplazamiento, sin identificarte. Solo se activan si aceptas. <a href="cookies.html">Más información</a></p>
+  <div class="ckb"><button type="button" class="yes" id="ckYes">Aceptar</button><button type="button" class="no" id="ckNo">Rechazar</button></div>
+</div>
+
+<script>
+// Analítica con Microsoft Clarity: solo se carga si el visitante acepta las cookies
+(function(){
+  var CLARITY_ID='__CLARITY_ID__';               // ID del proyecto de Clarity
+  var KEY='mp_cookies', box=document.getElementById('ck');
+  if(!CLARITY_ID||CLARITY_ID.indexOf('__')===0){return;}
+  document.querySelectorAll('.ckx').forEach(function(e){e.hidden=false;});
+  function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+  function load(){
+    if(window.clarity)return;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);
+    clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    // De dónde llega la visita (Instagram, Facebook, WhatsApp…) si el enlace lleva ?utm_source=
+    var src=new URLSearchParams(location.search).get('utm_source');
+    if(src)clarity('set','origen',src);
+    // Clics en los botones de WhatsApp e Instagram como eventos con nombre
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+      if(a.href.indexOf('wa.me')>-1)clarity('event','clic_whatsapp');
+      else if(a.href.indexOf('instagram.com')>-1||a.href.indexOf('ig.me')>-1)clarity('event','clic_instagram');
+    },true);
+  }
+  function show(){box.classList.add('on');}
+  function hide(){box.classList.remove('on');}
+  document.getElementById('ckYes').onclick=function(){set('si');hide();load();};
+  document.getElementById('ckNo').onclick=function(){
+    var had=get()==='si';set('no');hide();
+    if(had)location.reload();                  // deja de grabar en esta pestaña
+  };
+  document.getElementById('ckOpen').onclick=show;
+  var v=get();
+  if(v==='si')load();else if(v!=='no')show();
 })();
 </script>
 </body>
