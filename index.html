@@ -4,126 +4,371 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asesoría MP Energía · Asesoría energética independiente</title>
-<meta name="description" content="Asesoría energética independiente en toda España desde Feria (Badajoz). Estudios de luz, gas y fotovoltaica con más de 30 comercializadoras. Estudio de tu factura gratis.">
+<meta name="description" content="Asesoría energética independiente en toda España. Estudios de luz, gas y fotovoltaica comparando más de 30 comercializadoras. Mándanos tu factura por WhatsApp y te hacemos el estudio gratis.">
+<meta name="theme-color" content="#0A273E">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://asesoriampenergia.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Asesoría MP Energía">
+<meta property="og:title" content="Asesoría MP Energía · Estudio de tu factura gratis">
+<meta property="og:description" content="Comparamos más de 30 comercializadoras para que pagues menos de luz y gas. Hogares, autónomos, pymes y empresas en toda España.">
+<meta property="og:url" content="https://asesoriampenergia.github.io/">
+<meta property="og:image" content="https://asesoriampenergia.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Asesoría MP Energía","description":"Asesoría energética independiente: estudios de luz, gas y fotovoltaica, altas, cambios y bajas de suministro.","url":"https://asesoriampenergia.github.io/","image":"https://asesoriampenergia.github.io/img/og.jpg","logo":"https://asesoriampenergia.github.io/img/logo.png","telephone":"+34611829661","areaServed":{"@type":"Country","name":"España"},"address":{"@type":"PostalAddress","addressLocality":"Feria","addressRegion":"Badajoz","addressCountry":"ES"},"sameAs":["https://www.instagram.com/asesoriamp_energia/"]}
+</script>
 <style>
-:root{--navy:#0A273E;--dark:#0E6834;--light:#84B334;--bg:#fff;--soft:#F3F7F1;--muted:#4a5b69}
+:root{--navy:#0A273E;--navy2:#123651;--dark:#0E6834;--light:#84B334;--bg:#fff;--soft:#F3F7F1;--line:#E3EAE0;--muted:#4a5b69;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.55}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.bar{height:8px;background:linear-gradient(90deg,var(--navy) 0 60%,var(--dark) 60% 85%,var(--light) 85%)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:16px}
-header img{height:46px;width:auto}
-.btn{display:inline-block;background:var(--light);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.bar{height:6px;background:linear-gradient(90deg,var(--navy) 0 60%,var(--dark) 60% 85%,var(--light) 85%)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+header .logo img{height:42px;width:auto}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;opacity:.8}
+nav a:hover{opacity:1;color:var(--dark)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--light);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s;border:0;font-size:16px;line-height:1.2}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(132,179,52,.35)}
 .btn.dark{background:var(--navy);color:#fff}
-.hero{background:var(--navy);color:#fff;padding:72px 0 80px}
-.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.1;font-weight:700;max-width:760px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.small{padding:11px 20px;font-size:15px}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1b4a6e 0,transparent 60%),var(--navy);color:#fff;padding:80px 0 92px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--light);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;font-weight:700}
 .hero h1 span{color:var(--light)}
-.hero p{font-size:clamp(17px,2vw,20px);opacity:.9;max-width:640px;margin:22px 0 32px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.chips span{border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:14px}
-section{padding:72px 0}
-h2{font-size:clamp(26px,3.5vw,38px);font-weight:700;margin-bottom:10px}
-.lead{color:var(--muted);max-width:640px;margin-bottom:36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:var(--soft);border-radius:18px;padding:26px}
-.card .ic{width:48px;height:48px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.hero p.sub{font-size:clamp(17px,2vw,19px);opacity:.88;max-width:560px;margin:22px 0 32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;font-size:14px;opacity:.9}
+.trust div{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--light)}
+.bill{background:#fff;color:var(--navy);border-radius:24px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg);max-width:400px;margin-left:auto}
+.bill .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+.bill .top b{font-size:15px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--dark);white-space:nowrap}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--line);gap:10px}
+.row span:last-child{font-weight:600;white-space:nowrap}
+.row.strike span:last-child{text-decoration:line-through;color:#9aa7b1}
+.row.total{border:0;padding-top:14px;font-size:17px}
+.row.total span:last-child{color:var(--dark);font-size:22px}
+.save{margin-top:14px;background:var(--dark);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.save b{font-size:19px;color:#d9f0b8;white-space:nowrap}
+.bill small{display:block;margin-top:10px;font-size:11px;color:#8695a1}
+/* sections */
+section{padding:88px 0;position:relative}
+.alt{background:var(--soft)}
+.head{max-width:700px;margin-bottom:42px}
+.head .kicker{color:var(--dark)}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px}
+.lead{color:var(--muted);font-size:17px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.why .n{font-size:34px;font-weight:700;color:var(--dark);line-height:1}
+.why b{display:block;margin:10px 0 4px;font-size:17px}
+.why p{color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:var(--r);padding:28px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(10,39,62,.08)}
+.ic{width:52px;height:52px;border-radius:16px;background:var(--dark);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ic svg{width:26px;height:26px}
 .card h3{font-size:19px;margin-bottom:6px}
 .card p{color:var(--muted);font-size:15px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.step{border:2px solid var(--soft);border-radius:18px;padding:26px}
-.step::before{counter-increment:s;content:counter(s);display:flex;width:44px;height:44px;border-radius:50%;background:var(--light);color:var(--navy);font-weight:700;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+/* case */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.case .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.case .facts div{background:#fff;border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.case .facts span{display:block;font-size:13px;color:var(--muted)}
+.case .facts b{font-size:18px}
+.bars{background:#fff;border-radius:24px;padding:30px;border:1px solid var(--line);box-shadow:0 20px 40px rgba(10,39,62,.06)}
+.bars h3{font-size:16px;margin-bottom:22px}
+.b{margin-bottom:22px}
+.b .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.b .l b{font-size:16px}
+.track{height:46px;background:var(--soft);border-radius:12px;overflow:hidden}
+.fill{height:100%;border-radius:12px;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.fill.before{background:#9aa7b1}
+.fill.after{background:var(--dark)}
+.big-save{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.big-save b{font-size:40px;color:var(--dark);line-height:1}
+.big-save span{color:var(--muted);font-size:15px}
+.note{font-size:12.5px;color:#7b8a96;margin-top:14px}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{border-radius:var(--r);padding:28px;background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:flex;width:46px;height:46px;border-radius:50%;background:var(--light);color:var(--navy);font-weight:700;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{color:var(--muted);font-size:15px}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.who div{border-left:6px solid var(--light);padding:6px 0 6px 18px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.who div{border-left:5px solid var(--light);padding:6px 0 6px 18px}
 .who b{display:block;font-size:18px}
 .who span{color:var(--muted);font-size:15px}
-.reco{background:var(--soft)}
-.reco .big{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px}
-.reco .big div{background:#fff;border-radius:18px;padding:22px 26px;flex:1 1 240px}
-.reco .big b{font-size:34px;color:var(--dark);display:block}
-.cta{background:var(--navy);color:#fff;text-align:center}
-.cta p{opacity:.9;margin:10px auto 28px;max-width:560px}
-footer{padding:28px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media (max-width:560px){header .btn{padding:10px 16px;font-size:14px}header img{height:36px}}
+/* collaborators */
+.collab{background:var(--navy);color:#fff;border-radius:28px;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.collab .lead{color:rgba(255,255,255,.82)}
+.collab .kicker{color:var(--light)}
+.collab ul{list-style:none;display:grid;gap:14px}
+.collab li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.collab li b{font-size:22px;color:var(--light);min-width:64px}
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--dark);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:720px}
+/* cta */
+.cta{background:radial-gradient(900px 400px at 10% 120%,#1b4a6e 0,transparent 60%),var(--navy);color:#fff;text-align:center}
+.cta p{opacity:.88;margin:12px auto 30px;max-width:560px;font-size:17px}
+.cta .alt-contact{margin-top:20px;font-size:15px;opacity:.85}
+footer{padding:40px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+footer img{height:34px;width:auto}
+footer .links{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--dark)}
+/* floating whatsapp */
+.float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--dark);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(14,104,52,.45);transition:transform .2s}
+.float:hover{transform:scale(1.07)}
+.float svg{width:28px;height:28px}
+/* scroll lightning bolt */
+.bolt{position:fixed;inset:0;z-index:40;pointer-events:none}
+.bolt svg{width:100%;height:100%;overflow:visible}
+.bolt .glow{stroke:#b7e36a;stroke-width:14;opacity:.28;filter:blur(7px)}
+.bolt .core{stroke:var(--light);stroke-width:3.5}
+.bolt .hot{stroke:#fff;stroke-width:1.2;opacity:.85}
+.bolt path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.spark{position:fixed;z-index:41;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 25%,#d4f59a 45%,rgba(132,179,52,0) 72%);box-shadow:0 0 18px 6px rgba(132,179,52,.55);opacity:0;transition:opacity .3s}
+.flash{position:fixed;inset:0;z-index:39;pointer-events:none;background:radial-gradient(circle at 50% 100%,rgba(183,227,106,.28),transparent 60%);opacity:0;transition:opacity .6s}
+.flash.on{opacity:1}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.fill{transition:none}html{scroll-behavior:auto}.bolt,.spark,.flash{display:none}}
+@media (max-width:980px){nav{display:none}.hero .wrap,.case,.collab{grid-template-columns:1fr}.bill{margin:10px auto 0;transform:none}.why,.steps,.who{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){section{padding:64px 0}.why,.steps,.who,.grid{grid-template-columns:1fr}.collab{padding:32px 24px}header .logo img{height:34px}header .btn span{display:none}header .btn{padding:11px 14px}.bolt .core{stroke-width:2.5}}
 </style>
 </head>
 <body>
 <div class="bar"></div>
 <header><div class="wrap">
-  <img src="img/logo.png" alt="Asesoría MP Energía">
-  <a class="btn" href="#contacto">Estudio gratis</a>
+  <a class="logo" href="#"><img src="img/logo.png" alt="Asesoría MP Energía" width="900" height="198"></a>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#caso">Caso real</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#colaboradores">Colaboradores</a>
+    <a href="#faq">Preguntas</a>
+  </nav>
+  <a class="btn small" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20un%20estudio%20gratis%20de%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>Estudio gratis</span></a>
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <h1>Paga solo por la energía que necesitas. <span>Nosotros revisamos tu factura.</span></h1>
-  <p>Asesoría energética independiente. Comparamos entre más de 30 comercializadoras para encontrar la que mejor encaja contigo, no la que más nos conviene vender.</p>
-  <a class="btn" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20que%20revis%C3%A9is%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener">Mándanos tu factura por WhatsApp</a>
-  <div class="chips"><span>Hogares</span><span>Autónomos y pymes</span><span>Empresas</span><span>Toda España</span></div>
+  <div class="rv">
+    <span class="kicker">Asesoría energética independiente</span>
+    <h1>Paga solo por la energía que necesitas. <span>Nosotros revisamos tu factura.</span></h1>
+    <p class="sub">Comparamos tu caso entre más de 30 comercializadoras para encontrar la que mejor encaja contigo, no la que más nos conviene vender. Te lo explicamos claro y nos encargamos del cambio.</p>
+    <div class="ctas">
+      <a class="btn" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20que%20revis%C3%A9is%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Mándanos tu factura por WhatsApp</a>
+      <a class="btn ghost" href="#caso">Ver un caso real</a>
+    </div>
+    <div class="trust">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Estudio gratis y sin compromiso</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>+30 comercializadoras</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Toda España</div>
+    </div>
+  </div>
+  <div class="bill rv" aria-label="Ejemplo de ahorro real de un restaurante">
+    <div class="top"><b>Restaurante · tarifa 3.0TD</b><span class="tag">Caso real</span></div>
+    <div class="row strike"><span>Factura de agosto 2026</span><span>1.545,81 €</span></div>
+    <div class="row"><span>Mismo consumo y potencia</span><span>7.910 kWh</span></div>
+    <div class="row total"><span>Con la nueva oferta</span><span>1.222,56 €</span></div>
+    <div class="save"><span>Ahorro ese mes</span><b>−323,25 € (21 %)</b></div>
+    <small>Simulación del 9/10/2026 sobre la factura real del cliente, IVA incluido.</small>
+  </div>
 </div></div>
 
-<section id="servicios"><div class="wrap">
-  <h2>Qué hacemos</h2>
-  <p class="lead">Nos ocupamos de todo lo relacionado con tus suministros de luz y gas, de principio a fin.</p>
+<section><div class="wrap">
+  <div class="why">
+    <div class="rv"><div class="n">+30</div><b>Comercializadoras</b><p>Comparamos de verdad, no vendemos una sola marca.</p></div>
+    <div class="rv"><div class="n">0 €</div><b>Estudio gratis</b><p>Sin coste y sin compromiso. Si no te compensa cambiar, te lo decimos.</p></div>
+    <div class="rv"><div class="n">1</div><b>Interlocutor</b><p>Una sola persona te acompaña en el estudio, el cambio y lo que venga después.</p></div>
+    <div class="rv"><div class="n">100 %</div><b>Online</b><p>Lo gestionamos todo por WhatsApp, estés donde estés de España.</p></div>
+  </div>
+</div></section>
+
+<section id="servicios" class="alt"><div class="wrap">
+  <div class="head rv"><span class="kicker">Servicios</span><h2>Todo lo relacionado con tu luz y tu gas</h2><p class="lead">Nos ocupamos de tus suministros de principio a fin, para hogares, autónomos, pymes y empresas.</p></div>
   <div class="grid">
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Estudios de luz y gas</h3><p>Revisamos potencia, consumo por periodos, servicios añadidos y permanencias, y te proponemos la mejor opción.</p></div>
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div><h3>Estudios de fotovoltaica</h3><p>Te decimos si las placas solares encajan con tu consumo y tu tejado antes de invertir.</p></div>
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Altas y cambios de comercializadora</h3><p>Mudanzas, compraventas o cambio de compañía: hacemos el trámite por ti.</p></div>
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Bajas de suministro</h3><p>Gestionamos la baja de luz o gas sin que tengas que pelearte con nadie.</p></div>
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h8M9 16h8"/></svg></div><h3>Facturas y contratos</h3><p>Te explicamos tu factura y las condiciones de tu contrato en lenguaje claro.</p></div>
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div><h3>Bono social</h3><p>Te ayudamos a comprobar si puedes solicitarlo y a preparar la documentación.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Estudios de luz y gas</h3><p>Revisamos potencia, consumo por periodos, energía reactiva, servicios añadidos y permanencias, y te proponemos la mejor opción.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div><h3>Estudios de fotovoltaica</h3><p>Te decimos si las placas solares encajan con tu consumo y tu tejado antes de invertir.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Altas y cambios</h3><p>Mudanzas, compraventas o cambio de compañía: hacemos el trámite por ti.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Bajas de suministro</h3><p>Gestionamos la baja de luz o gas sin que tengas que pelearte con nadie.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h8M9 16h8"/></svg></div><h3>Facturas y contratos</h3><p>Te explicamos tu factura y las condiciones de tu contrato en lenguaje claro.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div><h3>Bono social</h3><p>Te ayudamos a comprobar si puedes solicitarlo y a preparar la documentación.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>Así de fácil</h2>
-  <p class="lead">Sin compromiso y sin coste para ti.</p>
+<section id="caso"><div class="wrap case">
+  <div class="rv">
+    <span class="kicker" style="color:var(--dark)">Caso real</span>
+    <h2>Un restaurante que pagaba de más sin saberlo</h2>
+    <p class="lead">Estudiamos su factura de agosto de 2026: tarifa 3.0TD, 19 kW de potencia y más de 78.000 kWh de consumo al año. Con el mismo consumo y la misma potencia, una oferta mejor ajustada rebajaba la factura un 21 %.</p>
+    <div class="facts">
+      <div><span>Tipo de cliente</span><b>Restaurante</b></div>
+      <div><span>Tarifa</span><b>3.0TD · 19 kW</b></div>
+      <div><span>Ahorro ese mes</span><b>323,25 €</b></div>
+      <div><span>Ahorro anual estimado</span><b>3.806 €</b></div>
+    </div>
+  </div>
+  <div class="bars rv">
+    <h3>Factura de agosto 2026, IVA incluido</h3>
+    <div class="b"><div class="l"><span>Lo que pagaba</span><b>1.545,81 €</b></div><div class="track"><div class="fill before" data-w="100"></div></div></div>
+    <div class="b"><div class="l"><span>Con nuestra propuesta</span><b>1.222,56 €</b></div><div class="track"><div class="fill after" data-w="79.1"></div></div></div>
+    <div class="big-save"><b>−21 %</b><span>323,25 € menos ese mes · unos 3.806 € al año</span></div>
+    <p class="note">Simulación realizada el 9/10/2026 sobre la factura real del cliente (mismo periodo, consumo, potencia, excesos y reactiva). El ahorro anual es una estimación según su consumo anual. Cada caso es distinto: el ahorro depende de tu consumo y de tu contrato actual.</p>
+  </div>
+</div></section>
+
+<section id="como" class="alt"><div class="wrap">
+  <div class="head rv"><span class="kicker">Cómo funciona</span><h2>Así de fácil</h2><p class="lead">Sin compromiso y sin coste para ti.</p></div>
   <div class="steps">
-    <div class="step"><h3>Nos mandas tu factura</h3><p>Una foto o el PDF de tu última factura de luz o gas.</p></div>
-    <div class="step"><h3>La estudiamos</h3><p>Comparamos tu caso entre más de 30 comercializadoras.</p></div>
-    <div class="step"><h3>Te lo explicamos</h3><p>Te decimos si estás pagando de más y qué opción te conviene.</p></div>
-    <div class="step"><h3>Nos encargamos del cambio</h3><p>Si decides cambiar, hacemos todo el papeleo.</p></div>
+    <div class="step rv"><h3>Nos mandas tu factura</h3><p>Una foto o el PDF de tu última factura de luz o gas, por WhatsApp.</p></div>
+    <div class="step rv"><h3>La estudiamos</h3><p>Comparamos tu caso entre más de 30 comercializadoras.</p></div>
+    <div class="step rv"><h3>Te lo explicamos</h3><p>Te decimos si estás pagando de más, cuánto y qué opción te conviene.</p></div>
+    <div class="step rv"><h3>Nos encargamos del cambio</h3><p>Si decides cambiar, hacemos todo el papeleo. Tú no notas nada.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <h2>Para quién</h2>
-  <div class="who" style="margin-top:24px">
-    <div><b>Hogares</b><span>Tarifa 2.0TD</span></div>
-    <div><b>Autónomos y pymes</b><span>Tarifas 2.0TD y 3.0TD</span></div>
-    <div><b>Empresas</b><span>Tarifas 6.xTD</span></div>
-    <div><b>Inmobiliarias</b><span>Un servicio gratuito más para tus clientes en cada operación</span></div>
+<section><div class="wrap">
+  <div class="head rv"><span class="kicker">Para quién</span><h2>Trabajamos con todo tipo de clientes</h2></div>
+  <div class="who">
+    <div class="rv"><b>Hogares</b><span>Tarifa 2.0TD</span></div>
+    <div class="rv"><b>Autónomos y pymes</b><span>Tarifas 2.0TD y 3.0TD</span></div>
+    <div class="rv"><b>Empresas</b><span>Tarifas 6.xTD</span></div>
+    <div class="rv"><b>Hostelería y comercio</b><span>Bares, restaurantes, tiendas y talleres</span></div>
   </div>
 </div></section>
 
-<section class="reco" id="colaboradores"><div class="wrap">
-  <h2>Red de colaboradores</h2>
-  <p class="lead" style="margin-bottom:0">Trabajamos con una red de colaboradores en toda España y buscamos más. Si eres inmobiliaria, gestoría, instalador o tienes contacto con clientes que pagan luz y gas, podemos trabajar juntos.</p>
-  <div class="big">
-    <div><b>+30</b>comercializadoras para ofrecer a tus clientes</div>
-    <div><b>CRM</b>para gestionar tu propia cartera de clientes</div>
+<section id="colaboradores" style="padding-top:0"><div class="wrap">
+  <div class="collab rv">
+    <div>
+      <span class="kicker">Red de colaboradores</span>
+      <h2>Tenemos una red de colaboradores y buscamos más</h2>
+      <p class="lead">Si eres inmobiliaria, gestoría, instalador o trabajas con clientes que pagan luz y gas, podemos trabajar juntos. Para más información, no dudes en contactarnos.</p>
+      <a class="btn" style="margin-top:26px" href="https://wa.me/34611829661?text=Hola%2C%20me%20interesa%20colaborar%20con%20Asesor%C3%ADa%20MP%20Energ%C3%ADa" target="_blank" rel="noopener">Quiero colaborar</a>
+    </div>
+    <ul>
+      <li><b>+30</b>comercializadoras para ofrecer a tus clientes</li>
+      <li><b>CRM</b>para gestionar tu propia cartera de clientes</li>
+      <li><b>1:1</b>acompañamiento directo en cada operación</li>
+    </ul>
   </div>
-  <p style="margin-top:26px">Para más información, no dudes en contactarnos.</p>
-  <a class="btn dark" style="margin-top:14px" href="https://wa.me/34611829661?text=Hola%2C%20me%20interesa%20colaborar%20con%20Asesor%C3%ADa%20MP%20Energ%C3%ADa" target="_blank" rel="noopener">Quiero colaborar</a>
 </div></section>
 
-<section class="cta" id="contacto"><div class="wrap">
+<section id="faq" class="alt"><div class="wrap">
+  <div class="head rv"><span class="kicker">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+  <div class="faq rv">
+    <details><summary>¿Cuánto cuesta el estudio?</summary><p>Nada. El estudio es gratis y sin compromiso. Si no te compensa cambiar, te lo decimos igual.</p></details>
+    <details><summary>¿Me quedaré sin luz al cambiar de compañía?</summary><p>No. Cambiar de comercializadora no corta el suministro: la red y el contador siguen siendo de tu distribuidora. Solo cambia quién te factura.</p></details>
+    <details><summary>¿Qué necesito para el estudio?</summary><p>Una foto o el PDF de tu última factura. Si eres empresa y tienes las facturas del último año, mejor: el estudio sale más ajustado.</p></details>
+    <details><summary>¿Y si tengo permanencia con mi compañía actual?</summary><p>Lo revisamos antes de proponerte nada y te decimos si compensa cambiar ya o esperar a que termine.</p></details>
+    <details><summary>¿Trabajáis solo en Badajoz?</summary><p>No. Damos servicio en toda España y lo gestionamos todo por WhatsApp y de forma online.</p></details>
+    <details><summary>¿Podéis ayudarme con el bono social?</summary><p>Sí. Te ayudamos a comprobar si cumples los requisitos y a preparar la documentación para solicitarlo.</p></details>
+  </div>
+</div></section>
+
+<section class="cta" id="contacto"><div class="wrap rv">
   <h2>Estudio de tu factura gratis</h2>
   <p>Mándanos por WhatsApp una foto de tu última factura. Te respondemos con el estudio, sin compromiso.</p>
-  <a class="btn" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20que%20revis%C3%A9is%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener">Mándanos tu factura por WhatsApp</a>
-  <p style="margin:18px auto 0;font-size:15px">o escríbenos por <a href="https://ig.me/m/asesoriamp_energia" target="_blank" rel="noopener">Instagram</a> · WhatsApp: <a href="https://wa.me/34611829661?text=Hola%2C%20quiero%20que%20revis%C3%A9is%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener">+34 611 82 96 61</a></p>
-  <p style="margin-top:22px;font-size:14px;opacity:.75">Damos servicio en toda España desde Feria (Badajoz).</p>
+  <a class="btn" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20que%20revis%C3%A9is%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Mándanos tu factura por WhatsApp</a>
+  <p class="alt-contact">WhatsApp: <a href="https://wa.me/34611829661" target="_blank" rel="noopener">+34 611 82 96 61</a> · o escríbenos por <a href="https://ig.me/m/asesoriamp_energia" target="_blank" rel="noopener">Instagram</a></p>
 </div></section>
 
 <footer><div class="wrap">
-  <span>© 2026 Asesoría MP Energía</span>
-  <a href="https://www.instagram.com/asesoriamp_energia/" target="_blank" rel="noopener">Instagram @asesoriamp_energia</a>
+  <img src="img/logo.png" alt="Asesoría MP Energía" width="900" height="198">
+  <div class="links">
+    <a href="#servicios">Servicios</a>
+    <a href="#caso">Caso real</a>
+    <a href="#colaboradores">Colaboradores</a>
+    <a href="#faq">Preguntas</a>
+    <a href="https://www.instagram.com/asesoriamp_energia/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <span>© 2026 Asesoría MP Energía · Toda España</span>
 </div></footer>
+
+<!-- Rayo que se dibuja al hacer scroll -->
+<div class="flash" id="flash"></div>
+<div class="bolt" aria-hidden="true">
+  <svg id="boltSvg"><path id="boltPath" class="glow"/><path class="core"/><path class="hot"/></svg>
+</div>
+<div class="spark" id="spark"></div>
+
+<a class="float" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20un%20estudio%20gratis%20de%20mi%20factura%20de%20luz%20o%20gas" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+// Aparición suave de bloques y barras del caso real
+(function(){
+  var els=document.querySelectorAll('.rv'),fills=document.querySelectorAll('.fill');
+  function show(e){e.classList.add('in');}
+  function grow(){fills.forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';});}
+  if(!('IntersectionObserver' in window)){els.forEach(show);grow();return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target);if(x.target.querySelector('.fill'))grow();}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+// Rayo: un tramo luminoso recorre la pantalla en zigzag según el scroll, con interpolación suave
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var svg=document.getElementById('boltSvg'),paths=svg.querySelectorAll('path'),ref=document.getElementById('boltPath'),
+      spark=document.getElementById('spark'),flash=document.getElementById('flash'),
+      pts=[[92,-4],[74,16],[83,20],[58,41],[68,46],[40,66],[51,70],[24,88],[33,91],[8,104]],
+      total=1,seg=1,cur=0,target=0,flashed=false,running=false;
+  function build(){
+    var W=innerWidth,H=innerHeight;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d=pts.map(function(p,i){return (i?'L':'M')+(p[0]/100*W).toFixed(1)+' '+(p[1]/100*H).toFixed(1);}).join(' ');
+    paths.forEach(function(p){p.setAttribute('d',d);});
+    total=ref.getTotalLength();seg=total*0.32;
+    paths.forEach(function(p){p.style.strokeDasharray=seg+' '+(total*2);});
+  }
+  function progress(){var h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(1,Math.max(0,scrollY/h)):0;}
+  function draw(){
+    var head=cur*(total+seg);           // la cabeza avanza hasta salir de la pantalla
+    paths.forEach(function(p){p.style.strokeDashoffset=String(seg-head);});
+    var pt=ref.getPointAtLength(Math.min(total,Math.max(0,head)));
+    spark.style.transform='translate('+pt.x+'px,'+pt.y+'px)';
+    spark.style.opacity=(head>4&&head<total-4)?1:0;
+    if(cur>0.985&&!flashed){flashed=true;flash.classList.add('on');setTimeout(function(){flash.classList.remove('on');},450);}
+    if(cur<0.9)flashed=false;
+  }
+  function frame(){
+    cur+=(target-cur)*0.1;
+    if(Math.abs(target-cur)<0.0004)cur=target;
+    draw();
+    if(cur!==target)requestAnimationFrame(frame);else running=false;
+  }
+  function kick(){target=progress();if(!running){running=true;requestAnimationFrame(frame);}}
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',function(){build();draw();kick();});
+  build();kick();
+})();
+</script>
 </body>
 </html>
