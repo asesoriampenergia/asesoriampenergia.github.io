@@ -184,6 +184,90 @@ footer a:hover{color:var(--dark)}
 .ck .yes{background:var(--dark);color:#fff}
 .ck .no{background:#fff;color:var(--dark)}
 .cklink{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+
+/* ===== Rediseño 12/2026: estilo componentes modernos ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--glow:rgba(132,179,52,.45)}
+/* Cabecera flotante tipo cristal */
+header{transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(255,255,255,.78);box-shadow:0 8px 30px rgba(10,39,62,.08)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--dark),var(--light));transition:right .25s}
+nav a:hover::after{right:0}
+/* Héroe: rejilla y focos de luz */
+.hero{position:relative;isolation:isolate;background:#071d2f}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:radial-gradient(600px 320px at 20% 20%,rgba(132,179,52,.28),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(14,104,52,.45),transparent 70%),radial-gradient(700px 360px at 60% 100%,rgba(27,74,110,.7),transparent 70%);animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(0,-4%,0) scale(1.06)}}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:13.5px;font-weight:500;color:#dfe9e1;margin-bottom:22px;backdrop-filter:blur(6px)}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--light);box-shadow:0 0 0 0 var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(132,179,52,0)}100%{box-shadow:0 0 0 0 rgba(132,179,52,0)}}
+.hero h1 span{background:linear-gradient(90deg,#b9e07a,var(--light) 40%,#e9f7d4 50%,var(--light) 60%,#b9e07a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% center}}
+/* Botones con brillo */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.hero .btn:not(.ghost),.cta .btn{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 30px -6px var(--glow)}
+.btn.ghost{backdrop-filter:blur(6px);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:var(--light);box-shadow:0 0 24px -4px var(--glow)}
+/* Tarjeta del caso con borde luminoso giratorio */
+.bill{position:relative;transform:rotate(0);background:rgba(255,255,255,.97)}
+.bill::before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;background:conic-gradient(from var(--ang),transparent 0 60%,var(--light) 75%,#e9f7d4 80%,var(--dark) 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
+.bill{box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 60px -10px rgba(132,179,52,.45)}
+@keyframes spin{to{--ang:360deg}}
+.bill{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* Cinta de servicios en movimiento */
+.marquee{position:relative;z-index:1;background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .t{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-weight:600;font-size:17px;color:var(--navy);white-space:nowrap}
+.marquee .t span{display:inline-flex;align-items:center;gap:44px}
+.marquee .t span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--light)}
+.marquee:hover .t{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* Cifras: brillo de fondo y contador */
+.stats{background:#071d2f;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 15% 0,rgba(132,179,52,.22),transparent 70%),radial-gradient(500px 220px at 85% 100%,rgba(14,104,52,.4),transparent 70%)}
+.stats .st{position:relative;backdrop-filter:blur(4px);transition:border-color .3s,transform .3s}
+.stats .st:hover{border-color:rgba(132,179,52,.6);transform:translateY(-3px)}
+.stats .big{background:linear-gradient(180deg,#e9f7d4,var(--light));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+/* Tarjetas con foco que sigue al ratón */
+.spot{position:relative;overflow:hidden;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(132,179,52,.16),transparent 45%)}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--light),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.spot:hover::before,.spot:hover::after{opacity:1}
+.why>div{transition:transform .25s,box-shadow .25s}
+.why>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px rgba(10,39,62,.18)}
+.why .n{background:linear-gradient(135deg,var(--dark),var(--light));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:40px}
+.ic{background:linear-gradient(135deg,var(--dark),#2c8a3e 55%,var(--light));box-shadow:0 10px 22px -8px rgba(14,104,52,.6);transition:transform .3s}
+.card:hover .ic{transform:rotate(-6deg) scale(1.06)}
+/* Pasos unidos por una línea */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:51px;height:2px;background:linear-gradient(90deg,var(--light),var(--dark),var(--light));background-size:200% 100%;animation:shine 5s linear infinite;opacity:.55;z-index:0}
+.step{position:relative;z-index:1}
+.step::before{box-shadow:0 0 0 6px #fff,0 8px 20px -6px var(--glow)}
+.who div{transition:transform .25s}
+.who div:hover{transform:translateX(4px)}
+/* Colaboradores: borde en movimiento */
+.collab{position:relative;isolation:isolate;overflow:hidden;background:#071d2f}
+.collab::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 80% 50%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 80% 50%,#000,transparent 70%)}
+.collab-wrap{position:relative;border-radius:30px;padding:2px;background:conic-gradient(from var(--ang),rgba(132,179,52,.1),var(--light),rgba(14,104,52,.2),rgba(132,179,52,.1) 50%,var(--light) 75%,rgba(132,179,52,.1));animation:spin 8s linear infinite}
+.collab-wrap .collab{border-radius:28px}
+.collab li{transition:transform .25s,border-color .25s,background .25s}
+.collab li:hover{transform:translateX(6px);border-color:rgba(132,179,52,.55);background:rgba(132,179,52,.08)}
+/* Preguntas */
+details{transition:background .2s;border-radius:14px;padding:20px 18px;border-bottom:1px solid var(--line)}
+details:hover{background:#fff}
+details[open]{background:#fff;box-shadow:0 10px 30px -14px rgba(10,39,62,.2)}
+/* Llamada final */
+.cta{position:relative;isolation:isolate;overflow:hidden;background:#071d2f}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000,transparent 75%)}
+.cta::after{content:"";position:absolute;left:50%;top:50%;width:700px;height:320px;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(132,179,52,.3),transparent);filter:blur(10px)}
+.cta .alt-contact a{color:var(--light)}
+.float{animation:wa 3s ease-in-out infinite}
+@keyframes wa{0%,100%{box-shadow:0 12px 28px rgba(14,104,52,.45),0 0 0 0 rgba(132,179,52,.5)}50%{box-shadow:0 12px 28px rgba(14,104,52,.45),0 0 0 12px rgba(132,179,52,0)}}
+@media (max-width:980px){.steps::before{display:none}}
+@media (prefers-reduced-motion:reduce){.hero::after,.badge i,.hero h1 span,.bill,.bill::before,.marquee .t,.steps::before,.collab-wrap,.float{animation:none}.btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -208,7 +292,7 @@ footer a:hover{color:var(--dark)}
 
 <div class="hero"><div class="wrap">
   <div class="rv">
-    <span class="kicker">Asesoría energética independiente</span>
+    <span class="badge"><i></i>Asesoría energética independiente · Toda España</span>
     <h1>Paga solo por la energía que necesitas. <span>Nosotros revisamos tu factura.</span></h1>
     <p class="sub">Comparamos tu caso entre más de 30 comercializadoras para encontrar la que mejor encaja contigo, no la que más nos conviene vender. Te lo explicamos claro y nos encargamos del cambio.</p>
     <div class="ctas">
@@ -233,29 +317,31 @@ footer a:hover{color:var(--dark)}
 
 <section class="stats" aria-label="Resultados reales"><div class="wrap">
   <div class="row2">
-    <div class="st rv"><div class="big">10–50&nbsp;%</div><b>de ahorro en la factura de nuestros clientes con tarifa 2.0TD</b><p>Hogares y pequeños negocios. Lo que ahorra cada uno depende de su consumo y de su contrato actual.</p><span class="lbl">Resultados reales · según cada caso</span></div>
-    <div class="st rv"><div class="big">−21&nbsp;%</div><b>en la factura de un restaurante con tarifa 3.0TD</b><p>323,25 € menos en su factura de agosto de 2026, con el mismo consumo y la misma potencia.</p><span class="lbl">Caso real</span></div>
+    <div class="st rv"><div class="big"><span data-count="10">10</span>–<span data-count="50">50</span>&nbsp;%</div><b>de ahorro en la factura de nuestros clientes con tarifa 2.0TD</b><p>Hogares y pequeños negocios. Lo que ahorra cada uno depende de su consumo y de su contrato actual.</p><span class="lbl">Resultados reales · según cada caso</span></div>
+    <div class="st rv"><div class="big">−<span data-count="21">21</span>&nbsp;%</div><b>en la factura de un restaurante con tarifa 3.0TD</b><p>323,25 € menos en su factura de agosto de 2026, con el mismo consumo y la misma potencia.</p><span class="lbl">Caso real</span></div>
   </div>
 </div></section>
 
+<div class="marquee" aria-hidden="true"><div class="t"><span>Estudios de luz y gas</span><span>Fotovoltaica</span><span>Altas y cambios de compañía</span><span>Bajas de suministro</span><span>Facturas y contratos</span><span>Bono social</span><span>Hogares</span><span>Autónomos y pymes</span><span>Hostelería y comercio</span><span>Empresas</span><span>+30 comercializadoras</span><span>Estudios de luz y gas</span><span>Fotovoltaica</span><span>Altas y cambios de compañía</span><span>Bajas de suministro</span><span>Facturas y contratos</span><span>Bono social</span><span>Hogares</span><span>Autónomos y pymes</span><span>Hostelería y comercio</span><span>Empresas</span><span>+30 comercializadoras</span></div></div>
+
 <section><div class="wrap">
   <div class="why">
-    <div class="rv"><div class="n">+30</div><b>Comercializadoras</b><p>Comparamos de verdad, no vendemos una sola marca.</p></div>
-    <div class="rv"><div class="n">0 €</div><b>Estudio gratis</b><p>Sin coste y sin compromiso. Si no te compensa cambiar, te lo decimos.</p></div>
-    <div class="rv"><div class="n">1</div><b>Interlocutor</b><p>Una sola persona te acompaña en el estudio, el cambio y lo que venga después.</p></div>
-    <div class="rv"><div class="n">100 %</div><b>Online</b><p>Lo gestionamos todo por WhatsApp, estés donde estés de España.</p></div>
+    <div class="rv spot"><div class="n">+30</div><b>Comercializadoras</b><p>Comparamos de verdad, no vendemos una sola marca.</p></div>
+    <div class="rv spot"><div class="n">0 €</div><b>Estudio gratis</b><p>Sin coste y sin compromiso. Si no te compensa cambiar, te lo decimos.</p></div>
+    <div class="rv spot"><div class="n">1</div><b>Interlocutor</b><p>Una sola persona te acompaña en el estudio, el cambio y lo que venga después.</p></div>
+    <div class="rv spot"><div class="n">100 %</div><b>Online</b><p>Lo gestionamos todo por WhatsApp, estés donde estés de España.</p></div>
   </div>
 </div></section>
 
 <section id="servicios" class="alt"><div class="wrap">
   <div class="head rv"><span class="kicker">Servicios</span><h2>Todo lo relacionado con tu luz y tu gas</h2><p class="lead">Nos ocupamos de tus suministros de principio a fin, para hogares, autónomos, pymes y empresas.</p></div>
   <div class="grid">
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Estudios de luz y gas</h3><p>Revisamos potencia, consumo por periodos, energía reactiva, servicios añadidos y permanencias, y te proponemos la mejor opción.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div><h3>Estudios de fotovoltaica</h3><p>Te decimos si las placas solares encajan con tu consumo y tu tejado antes de invertir.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Altas y cambios</h3><p>Mudanzas, compraventas o cambio de compañía: hacemos el trámite por ti.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Bajas de suministro</h3><p>Gestionamos la baja de luz o gas sin que tengas que pelearte con nadie.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h8M9 16h8"/></svg></div><h3>Facturas y contratos</h3><p>Te explicamos tu factura y las condiciones de tu contrato en lenguaje claro.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div><h3>Bono social</h3><p>Te ayudamos a comprobar si puedes solicitarlo y a preparar la documentación.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Estudios de luz y gas</h3><p>Revisamos potencia, consumo por periodos, energía reactiva, servicios añadidos y permanencias, y te proponemos la mejor opción.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div><h3>Estudios de fotovoltaica</h3><p>Te decimos si las placas solares encajan con tu consumo y tu tejado antes de invertir.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Altas y cambios</h3><p>Mudanzas, compraventas o cambio de compañía: hacemos el trámite por ti.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div><h3>Bajas de suministro</h3><p>Gestionamos la baja de luz o gas sin que tengas que pelearte con nadie.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h8M9 16h8"/></svg></div><h3>Facturas y contratos</h3><p>Te explicamos tu factura y las condiciones de tu contrato en lenguaje claro.</p></div>
+    <div class="card rv spot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg></div><h3>Bono social</h3><p>Te ayudamos a comprobar si puedes solicitarlo y a preparar la documentación.</p></div>
   </div>
 </div></section>
 
@@ -301,7 +387,7 @@ footer a:hover{color:var(--dark)}
 </div></section>
 
 <section id="colaboradores" style="padding-top:0"><div class="wrap">
-  <div class="collab rv">
+  <div class="collab-wrap rv"><div class="collab">
     <div>
       <span class="kicker">Red de colaboradores</span>
       <h2>Tenemos una red de colaboradores y buscamos más</h2>
@@ -313,7 +399,7 @@ footer a:hover{color:var(--dark)}
       <li><b>CRM</b>para gestionar tu propia cartera de clientes</li>
       <li><b>1:1</b>acompañamiento directo en cada operación</li>
     </ul>
-  </div>
+  </div></div>
 </div></section>
 
 <section id="faq" class="alt"><div class="wrap">
@@ -441,6 +527,27 @@ document.documentElement.classList.add('js');
   document.getElementById('ckOpen').onclick=show;
   var v=get();
   if(v==='si')load();else if(v!=='no')show();
+})();
+</script>
+<script>
+// Rediseño: cabecera al hacer scroll, foco que sigue al ratón y contadores
+(function(){
+  var h=document.querySelector('header');
+  function sc(){h.classList.toggle('scrolled',scrollY>10);}
+  addEventListener('scroll',sc,{passive:true});sc();
+  document.querySelectorAll('.spot').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+  var nums=document.querySelectorAll('[data-count]');
+  if(!nums.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){
+    if(!x.isIntersecting)return;io.unobserve(x.target);
+    var el=x.target,to=+el.getAttribute('data-count'),t0=null;
+    el.textContent='0';
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}
+    requestAnimationFrame(f);
+  });},{threshold:.5});
+  nums.forEach(function(n){io.observe(n);});
 })();
 </script>
 </body>
