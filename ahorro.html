@@ -166,7 +166,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    fecha: fecha de la oferta (AAAA-MM-DD) · validaHasta: último día de validez (vacío si no lo dice)
    Precios SIN impuestos. Una oferta caducada no se usa. */
 var OFERTAS = [
-  // {fecha:'2026-12-07', validaHasta:'', potencia:[0,0], energia:[0,0,0], cuotaDia:0},
+  // Oferta A: precio fijo 12 meses, tres periodos
+  {fecha:'2026-12-07', validaHasta:'', potencia:[0.099,0.099], energia:[0.201,0.134,0.110], cuotaDia:0},
+  // Oferta B: precio fijo 12 meses, mismo precio las 24 horas
+  {fecha:'2026-12-07', validaHasta:'', potencia:[0.099,0.099], energia:[0.149,0.149,0.149], cuotaDia:0},
+  // Oferta C: precio variable de mercado (media de los últimos 6 meses) + 0,2 €/día de cuota
+  {fecha:'2026-12-07', validaHasta:'', potencia:[0.076,0.002], energia:[0.291,0.211,0.198], cuotaDia:0.2, variable:true},
 ];
 /* Impuestos vigentes (verificados el 4/12/2026): IVA 21 % (AEAT, desde 1/7/2026);
    impuesto especial sobre la electricidad 5,11269632 % (AEAT, desde 1/8/2026). */
@@ -323,10 +328,11 @@ var MARGEN_MINIMO = 0.03;   // por debajo de un 3 % de ahorro, la factura se da 
     if (d.p1 > 15 || d.p2 > 15) { mostrar({tipo:'grande'}, d); return; }
     if ($('bono').checked) { mostrar({tipo:'bono'}, d); return; }
     if (!vigentes.length) { mostrar({tipo:'sinofertas'}, d); return; }
-    var mejor = Math.min.apply(null, vigentes.map(function(o){return coste(o, d);}));
+    var costes = vigentes.map(function(o){return coste(o, d);});
+    var mejor = Math.min.apply(null, costes), mejorOf = vigentes[costes.indexOf(mejor)];
     var ahorro = d.total - mejor, pct = ahorro / d.total;
     var fechas = vigentes.map(function(o){return o.fecha;}).sort();
-    mostrar({tipo: pct >= MARGEN_MINIMO ? 'mejorable' : 'ajustada', mejor:mejor, ahorro:ahorro, pct:pct, anual: ahorro * 365 / d.dias, fecha: fechas[fechas.length-1]}, d);
+    mostrar({tipo: pct >= MARGEN_MINIMO ? 'mejorable' : 'ajustada', mejor:mejor, ahorro:ahorro, pct:pct, anual: ahorro * 365 / d.dias, fecha: fechas[fechas.length-1], variable: !!mejorOf.variable}, d);
   });
 
   function wa(t){ return 'https://wa.me/34611829661?text=' + encodeURIComponent(t); }
@@ -345,7 +351,7 @@ var MARGEN_MINIMO = 0.03;   // por debajo de un 3 % de ahorro, la factura se da 
     } else if (r.tipo === 'ajustada') {
       h = '<div class="verdict"><span class="tag">Tu factura está bastante ajustada</span>' +
           '<h2>Con nuestras ofertas de hoy no ganarías mucho</h2>' +
-          '<p>La diferencia sale por debajo del 3 %. Aun así, mándanosla: revisamos también la potencia, los servicios añadidos y la permanencia, y comparamos más de 30 comercializadoras.</p>' +
+          '<p>Con las ofertas que tenemos hoy no te saldría más barata, o la diferencia es muy pequeña. Aun así, mándanosla: revisamos también la potencia, los servicios añadidos y la permanencia, y comparamos más de 30 comercializadoras.</p>' +
           '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, he usado la calculadora de la web y mi factura sale bastante ajustada. ¿Podéis revisarla?') + '">' + WA + 'Que la revise una persona</a></div>';
     } else if (r.tipo === 'grande') {
       h = '<div class="verdict"><span class="tag">Más de 15 kW</span><h2>Tu suministro es tarifa 3.0TD o superior</h2>' +
@@ -362,7 +368,7 @@ var MARGEN_MINIMO = 0.03;   // por debajo de un 3 % de ahorro, la factura se da 
     }
     if (r.tipo === 'mejorable' || r.tipo === 'ajustada')
       h += '<p class="small">Estimación orientativa con los datos que has introducido, comparando con las ofertas que tenemos a fecha ' + fechaTxt(r.fecha) +
-           ', impuesto eléctrico del 5,11 % e IVA del 21 %. No incluye descuentos, servicios añadidos ni otros conceptos de tu factura actual. El ahorro definitivo te lo confirmamos en el estudio, que es gratis.</p>';
+           '' + (r.variable ? ' (la mejor sale con una tarifa de precio variable: usamos la media de sus últimos 6 meses, así que puede subir o bajar)' : '') + ', impuesto eléctrico del 5,11 % e IVA del 21 %. No incluye descuentos, servicios añadidos ni otros conceptos de tu factura actual. El ahorro definitivo te lo confirmamos en el estudio, que es gratis.</p>';
     var res = $('res'); res.innerHTML = h; res.className = 'on';
     res.scrollIntoView({behavior:'smooth', block:'start'});
   }
