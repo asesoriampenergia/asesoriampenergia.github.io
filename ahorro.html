@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Tu factura de luz es mejorable? · Asesoría MP Energía</title>
+<meta name="description" content="Sube tu factura de luz o escribe sus datos y te decimos al momento si es mejorable y cuánto podrías ahorrar. Gratis y sin compromiso.">
+<meta name="theme-color" content="#0A273E">
+<link rel="icon" href="img/favicon.png">
+<link rel="canonical" href="https://asesoriampenergia.github.io/ahorro.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="¿Tu factura de luz es mejorable?">
+<meta property="og:description" content="Compruébalo en un minuto y gratis: te decimos cuánto podrías ahorrar.">
+<meta property="og:url" content="https://asesoriampenergia.github.io/ahorro.html">
+<meta property="og:image" content="https://asesoriampenergia.github.io/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A273E;--navy2:#123651;--dark:#0E6834;--light:#84B334;--soft:#F3F7F1;--line:#E3EAE0;--muted:#4a5b69;--warn:#9a5b00;--warnbg:#FFF6E5;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--navy);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.bar{height:6px;background:linear-gradient(90deg,var(--navy) 0 60%,var(--dark) 60% 85%,var(--light) 85%)}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px;max-width:1120px}
+header img{height:38px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--light);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(132,179,52,.35)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.small{padding:10px 18px;font-size:14.5px}
+.btn svg{width:20px;height:20px;flex:none}
+.hero{background:var(--navy);color:#fff;padding:52px 0 44px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--light);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12}
+h1 span{color:var(--light)}
+.hero p{opacity:.88;margin-top:14px;font-size:17px;max-width:640px}
+main{padding:36px 0 72px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:#fff;margin-bottom:22px}
+.card h2{font-size:21px;line-height:1.3;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.step{flex:none;width:34px;height:34px;border-radius:50%;background:var(--dark);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center}
+.hint{color:var(--muted);font-size:14.5px}
+.drop{display:block;margin-top:16px;border:2px dashed #BFD6A8;background:var(--soft);border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--dark);background:#EAF3E2}
+.drop b{display:block;font-size:17px}
+.drop small{color:var(--muted)}
+.drop input{display:none}
+.msg{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:14.5px;display:none}
+.msg.on{display:block}
+.msg.ok{background:#E9F4E3;color:var(--dark)}
+.msg.warn{background:var(--warnbg);color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f label small{font-weight:400;color:var(--muted)}
+.f input{width:100%;font:inherit;font-size:17px;padding:11px 14px;border:1.5px solid #CBD5DD;border-radius:12px;color:var(--navy);background:#fff}
+.f input:focus{outline:none;border-color:var(--dark);box-shadow:0 0 0 3px rgba(14,104,52,.15)}
+.f input.filled{border-color:var(--light);background:#F7FBF2}
+.sub{font-size:15px;font-weight:600;margin-top:22px;color:var(--navy)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:15px}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--dark)}
+.actions{margin-top:22px}
+.err{color:#B42318;font-size:14.5px;margin-top:12px;display:none}
+.err.on{display:block}
+#res{display:none}
+#res.on{display:block}
+.verdict{border-radius:var(--r);padding:28px;color:#fff;background:var(--navy)}
+.verdict.good{background:linear-gradient(135deg,#0E6834,#0A273E)}
+.verdict .tag{display:inline-block;background:#fff;color:var(--dark);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.02em}
+.verdict h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:14px 0 6px}
+.verdict .big{font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1;color:var(--light);margin:10px 0 4px}
+.verdict p{opacity:.9}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cmp div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
+.cmp span{display:block;font-size:13.5px;opacity:.8}
+.cmp b{font-size:22px}
+.verdict .btn{margin-top:22px}
+.small{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+.priv{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-top:12px}
+.priv svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--dark)}
+.soon{background:var(--warnbg);color:var(--warn);border-radius:16px;padding:18px 20px;margin-bottom:22px;display:none}
+.soon.on{display:block}
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1120px}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr}.cmp{grid-template-columns:1fr}.card{padding:20px}header .btn span{display:none}header img{height:32px}}
+@media (max-width:380px){.grid,.grid.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header><div class="wrap">
+  <a href="./"><img src="img/logo.png" alt="Asesoría MP Energía" width="900" height="198"></a>
+  <a class="btn small" href="https://wa.me/34611829661?text=Hola%2C%20quiero%20un%20estudio%20gratis%20de%20mi%20factura%20de%20luz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="kicker">Calculadora gratuita · tarifa 2.0TD</span>
+  <h1>¿Tu factura de luz <span>es mejorable?</span></h1>
+  <p>Sube tu factura en PDF o escribe cuatro datos. Te decimos al momento si podrías pagar menos y cuánto, comparándola con nuestras mejores ofertas.</p>
+</div></div>
+
+<main><div class="wrap">
+  <div class="soon" id="soon"><b>Calculadora en preparación.</b> Mientras tanto, mándanos tu factura por <a href="https://wa.me/34611829661" target="_blank" rel="noopener">WhatsApp</a> y te hacemos el estudio gratis.</div>
+
+  <div class="card">
+    <h2><span class="step">1</span>Sube tu factura</h2>
+    <p class="hint">En PDF, tal como te la manda tu compañía. La leemos y rellenamos los datos por ti; luego solo tienes que revisarlos.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf,image/*">
+      <b>Toca para elegir tu factura</b>
+      <small>o arrástrala aquí · PDF</small>
+    </label>
+    <div class="msg" id="pdfMsg"></div>
+    <div class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Tu factura no sale de tu dispositivo: se lee en tu navegador y no la guardamos en ningún sitio.</span></div>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <h2><span class="step">2</span>Revisa los datos de tu factura</h2>
+    <p class="hint">Si no tienes el PDF, cópialos de tu factura en papel o de una foto. Están en el apartado de «Potencia» y en el de «Consumo» o «Energía».</p>
+
+    <div class="sub">Periodo y total</div>
+    <div class="grid two">
+      <div class="f"><label for="dias">Días facturados</label><input id="dias" inputmode="numeric" placeholder="30"></div>
+      <div class="f"><label for="total">Total de la factura <small>(€, IVA incl.)</small></label><input id="total" inputmode="decimal" placeholder="85,40"></div>
+    </div>
+
+    <div class="sub">Potencia contratada</div>
+    <div class="grid two">
+      <div class="f"><label for="p1">Punta (P1) <small>kW</small></label><input id="p1" inputmode="decimal" placeholder="4,6"></div>
+      <div class="f"><label for="p2">Valle (P2) <small>kW</small></label><input id="p2" inputmode="decimal" placeholder="4,6"></div>
+    </div>
+
+    <div class="sub">Consumo del periodo</div>
+    <div class="grid">
+      <div class="f"><label for="e1">Punta (P1) <small>kWh</small></label><input id="e1" inputmode="decimal" placeholder="70"></div>
+      <div class="f"><label for="e2">Llano (P2) <small>kWh</small></label><input id="e2" inputmode="decimal" placeholder="65"></div>
+      <div class="f"><label for="e3">Valle (P3) <small>kWh</small></label><input id="e3" inputmode="decimal" placeholder="110"></div>
+    </div>
+
+    <div class="sub">Otros conceptos</div>
+    <div class="grid two">
+      <div class="f"><label for="alq">Alquiler del contador <small>(€, si aparece)</small></label><input id="alq" inputmode="decimal" placeholder="0,80"></div>
+    </div>
+
+    <label class="chk"><input type="checkbox" id="bono"><span>Tengo el bono social de electricidad</span></label>
+
+    <div class="err" id="err"></div>
+    <div class="actions"><button class="btn dark" type="submit">Ver si mi factura es mejorable</button></div>
+  </form>
+
+  <section id="res" aria-live="polite"></section>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 Asesoría MP Energía · Toda España</span>
+  <a href="./">Volver a la web</a>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ===================== CONFIGURACIÓN =====================
+   Ofertas de comparación para tarifa 2.0TD. No se muestra el nombre de la comercializadora.
+   potencia: €/kW·día [P1, P2] · energia: €/kWh [P1, P2, P3] · cuotaDia: cuota fija €/día (0 si no tiene)
+   fecha: fecha de la oferta (AAAA-MM-DD) · validaHasta: último día de validez (vacío si no lo dice)
+   Precios SIN impuestos. Una oferta caducada no se usa. */
+var OFERTAS = [
+  // {fecha:'2026-12-07', validaHasta:'', potencia:[0,0], energia:[0,0,0], cuotaDia:0},
+];
+/* Impuestos vigentes (verificados el 4/12/2026): IVA 21 % (AEAT, desde 1/7/2026);
+   impuesto especial sobre la electricidad 5,11269632 % (AEAT, desde 1/8/2026). */
+var IVA = 0.21, IEE = 0.0511269632;
+var MARGEN_MINIMO = 0.03;   // por debajo de un 3 % de ahorro, la factura se da por ajustada
+/* ========================================================= */
+
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  if (window.OFERTAS_PRUEBA) OFERTAS = window.OFERTAS_PRUEBA;
+  var hoy = new Date().toISOString().slice(0,10);
+  var vigentes = OFERTAS.filter(function(o){return !o.validaHasta || o.validaHasta >= hoy;});
+  if (!vigentes.length) $('soon').classList.add('on');
+
+  function num(v){
+    if (v == null) return NaN;
+    v = String(v).trim().replace(/\s|€/g,'');
+    if (!v) return NaN;
+    if (v.indexOf(',') > -1) v = v.replace(/\./g,'').replace(',', '.');   // 1.234,56 → 1234.56
+    return parseFloat(v);
+  }
+  function eur(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';}
+  function fmt(n,d){return n.toLocaleString('es-ES',{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d});}
+
+  function coste(o, d){
+    var pot = (d.p1*o.potencia[0] + d.p2*o.potencia[1]) * d.dias;
+    var ene = d.e1*o.energia[0] + d.e2*o.energia[1] + d.e3*o.energia[2];
+    var cuota = (o.cuotaDia||0) * d.dias;
+    var iee = (pot + ene) * IEE;
+    return (pot + ene + iee + cuota + d.alq) * (1 + IVA);
+  }
+
+  /* ---------- Lectura del PDF en el navegador ---------- */
+  var drop = $('drop'), msg = $('pdfMsg');
+  function say(t, cls){msg.className = 'msg on ' + cls; msg.innerHTML = t;}
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop', function(ev){ if (ev.dataTransfer.files[0]) leer(ev.dataTransfer.files[0]); });
+  $('file').addEventListener('change', function(){ if (this.files[0]) leer(this.files[0]); });
+
+  function leer(f){
+    if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) {
+      say('Las fotos no las podemos leer aquí. Escribe los datos abajo o <a href="https://wa.me/34611829661" target="_blank" rel="noopener">mándanos la foto por WhatsApp</a> y la revisamos nosotros.', 'warn'); return;
+    }
+    if (!window.pdfjsLib) { say('No hemos podido cargar el lector de PDF. Escribe los datos abajo.', 'warn'); return; }
+    say('Leyendo tu factura…', 'ok');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    f.arrayBuffer().then(function(buf){ return pdfjsLib.getDocument({data:buf}).promise; })
+     .then(function(pdf){
+        var ps = [];
+        for (var i = 1; i <= Math.min(pdf.numPages, 6); i++) ps.push(pdf.getPage(i).then(function(p){return p.getTextContent();}));
+        return Promise.all(ps);
+     })
+     .then(function(contents){
+        var lines = [];
+        contents.forEach(function(c){ lines = lines.concat(aLineas(c.items)); });
+        var r = extraer(lines);
+        var n = rellenar(r);
+        if (n >= 5) say('Hemos leído ' + n + ' datos de tu factura. <b>Revísalos</b> (están marcados en verde) y completa los que falten.', 'ok');
+        else if (n > 0) say('Solo hemos podido leer ' + n + ' datos. Completa el resto copiándolos de la factura.', 'warn');
+        else say('No hemos podido leer esta factura (puede ser un PDF escaneado). Escribe los datos abajo o <a href="https://wa.me/34611829661" target="_blank" rel="noopener">mándanosla por WhatsApp</a>.', 'warn');
+        $('form').scrollIntoView({behavior:'smooth', block:'start'});
+     })
+     .catch(function(){ say('No hemos podido abrir el PDF. Escribe los datos abajo o mándanoslo por WhatsApp.', 'warn'); });
+  }
+
+  // Agrupa los trozos de texto de una página en líneas según su altura
+  function aLineas(items){
+    var rows = [];
+    items.forEach(function(it){
+      if (!it.str || !it.str.trim()) return;
+      var y = it.transform[5], x = it.transform[4], row = null;
+      for (var i = 0; i < rows.length; i++) if (Math.abs(rows[i].y - y) < 3) { row = rows[i]; break; }
+      if (!row) { row = {y:y, parts:[]}; rows.push(row); }
+      row.parts.push({x:x, s:it.str});
+    });
+    rows.sort(function(a,b){return b.y - a.y;});
+    return rows.map(function(r){ r.parts.sort(function(a,b){return a.x-b.x;}); return r.parts.map(function(p){return p.s;}).join(' ').replace(/\s+/g,' ').trim(); });
+  }
+
+  var N = '(\\d{1,3}(?:\\.\\d{3})*(?:,\\d+)?|\\d+(?:[.,]\\d+)?)';
+  function extraer(lines){
+    var r = {}, txt = lines.join('\n');
+    var m;
+    // Días: "30 días" o fechas "del 01/10/2026 al 31/10/2026"
+    m = txt.match(/\b(\d{1,3})\s*d[ií]as\b/i);
+    if (m && +m[1] >= 1 && +m[1] <= 400) r.dias = m[1];
+    if (!r.dias) {
+      m = txt.match(/(\d{2})[\/.-](\d{2})[\/.-](\d{4})\s*(?:al|a|-|–|hasta)\s*(\d{2})[\/.-](\d{2})[\/.-](\d{4})/i);
+      if (m) {
+        var d1 = new Date(+m[3], +m[2]-1, +m[1]), d2 = new Date(+m[6], +m[5]-1, +m[4]);
+        var dd = Math.round((d2-d1)/864e5) + 1;
+        if (dd > 0 && dd < 400) r.dias = String(dd);
+      }
+    }
+    lines.forEach(function(l){
+      var low = l.toLowerCase();
+      // Potencia contratada (kW, no kWh)
+      if (/potencia/.test(low) && !/factura|t[ée]rmino|import/.test(low) || /^(p1|p2|punta|valle)\b.*\bkw\b/i.test(l)) {
+        var kw = []; var re = new RegExp(N + '\\s*kW(?!h)', 'gi'), x;
+        while ((x = re.exec(l))) kw.push(x[1]);
+        if (kw.length >= 2) { r.p1 = r.p1 || kw[0]; r.p2 = r.p2 || kw[1]; }
+        else if (kw.length === 1) {
+          if (/p2|valle/.test(low)) r.p2 = r.p2 || kw[0];
+          else { r.p1 = r.p1 || kw[0]; if (!/p1|punta/.test(low)) r.p2 = r.p2 || kw[0]; }
+        }
+      }
+      // Consumo por periodo (kWh)
+      var kwh = l.match(new RegExp(N + '\\s*kWh', 'i'));
+      if (kwh && !/€\s*\/\s*kwh|total/i.test(l.slice(0, l.indexOf(kwh[0])))) {
+        if (/\b(p1|punta)\b/i.test(l)) r.e1 = r.e1 || kwh[1];
+        else if (/\b(p2|llano)\b/i.test(l)) r.e2 = r.e2 || kwh[1];
+        else if (/\b(p3|valle)\b/i.test(l)) r.e3 = r.e3 || kwh[1];
+      }
+      // Alquiler del contador: último importe de la línea
+      if (/alquiler/.test(low)) {
+        var a = l.match(/(\d+,\d{2})\s*€?\s*$/);
+        if (a) r.alq = r.alq || a[1];
+      }
+      // Total de la factura
+      if (/(total\s*(a\s*pagar|factura|importe)|importe\s*total|total\s*€)/i.test(l)) {
+        var t = l.match(/(\d{1,3}(?:\.\d{3})*,\d{2})\s*€?\s*$/) || l.match(/(\d{1,3}(?:\.\d{3})*,\d{2})\s*€/);
+        if (t && !r.total) r.total = t[1];
+      }
+    });
+    // Si no hay total con etiqueta clara, nada: mejor que el usuario lo escriba
+    return r;
+  }
+
+  function rellenar(r){
+    var n = 0;
+    ['dias','total','p1','p2','e1','e2','e3','alq'].forEach(function(k){
+      var el = $(k);
+      el.classList.remove('filled');
+      if (r[k] != null && !isNaN(num(r[k]))) { el.value = r[k]; el.classList.add('filled'); n++; }
+    });
+    return n;
+  }
+  document.querySelectorAll('.f input').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('filled'); }); });
+
+  /* ---------- Cálculo ---------- */
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var err = $('err'); err.className = 'err';
+    var d = {dias:num($('dias').value), total:num($('total').value), p1:num($('p1').value), p2:num($('p2').value),
+             e1:num($('e1').value)||0, e2:num($('e2').value)||0, e3:num($('e3').value)||0, alq:num($('alq').value)||0};
+    if (isNaN(d.p2) && !isNaN(d.p1)) d.p2 = d.p1;
+    var falta = [];
+    if (!(d.dias > 0 && d.dias < 400)) falta.push('los días facturados');
+    if (!(d.total > 0)) falta.push('el total de la factura');
+    if (!(d.p1 > 0)) falta.push('la potencia contratada');
+    if (!(d.e1 + d.e2 + d.e3 > 0)) falta.push('el consumo');
+    if (falta.length) { err.textContent = 'Nos falta ' + falta.join(', ') + '.'; err.className = 'err on'; return; }
+    if (d.p1 > 15 || d.p2 > 15) { mostrar({tipo:'grande'}, d); return; }
+    if ($('bono').checked) { mostrar({tipo:'bono'}, d); return; }
+    if (!vigentes.length) { mostrar({tipo:'sinofertas'}, d); return; }
+    var mejor = Math.min.apply(null, vigentes.map(function(o){return coste(o, d);}));
+    var ahorro = d.total - mejor, pct = ahorro / d.total;
+    var fechas = vigentes.map(function(o){return o.fecha;}).sort();
+    mostrar({tipo: pct >= MARGEN_MINIMO ? 'mejorable' : 'ajustada', mejor:mejor, ahorro:ahorro, pct:pct, anual: ahorro * 365 / d.dias, fecha: fechas[fechas.length-1]}, d);
+  });
+
+  function wa(t){ return 'https://wa.me/34611829661?text=' + encodeURIComponent(t); }
+  var WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>';
+  function fechaTxt(iso){ var p = iso.split('-'); return +p[2] + '/' + +p[1] + '/' + p[0]; }
+
+  function mostrar(r, d){
+    var h = '';
+    if (r.tipo === 'mejorable') {
+      h = '<div class="verdict good"><span class="tag">Tu factura es mejorable</span>' +
+          '<h2>Podrías pagar menos por la misma luz</h2>' +
+          '<div class="big">−' + eur(r.ahorro) + '</div>' +
+          '<p>en esta factura de ' + fmt(d.dias,0) + ' días, un <b>' + fmt(r.pct*100,0) + ' %</b> menos. Si tu consumo se mantiene parecido, serían unos <b>' + eur(Math.round(r.anual)) .replace(',00','') + ' al año</b>.</p>' +
+          '<div class="cmp"><div><span>Lo que has pagado</span><b>' + eur(d.total) + '</b></div><div><span>Con nuestra mejor oferta</span><b>' + eur(r.mejor) + '</b></div></div>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, he usado la calculadora de la web: mi factura de ' + eur(d.total) + ' (' + fmt(d.dias,0) + ' días) podría quedarse en unos ' + eur(r.mejor) + '. Quiero el estudio gratis.') + '">' + WA + 'Quiero este ahorro: escríbenos</a></div>';
+    } else if (r.tipo === 'ajustada') {
+      h = '<div class="verdict"><span class="tag">Tu factura está bastante ajustada</span>' +
+          '<h2>Con nuestras ofertas de hoy no ganarías mucho</h2>' +
+          '<p>La diferencia sale por debajo del 3 %. Aun así, mándanosla: revisamos también la potencia, los servicios añadidos y la permanencia, y comparamos más de 30 comercializadoras.</p>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, he usado la calculadora de la web y mi factura sale bastante ajustada. ¿Podéis revisarla?') + '">' + WA + 'Que la revise una persona</a></div>';
+    } else if (r.tipo === 'grande') {
+      h = '<div class="verdict"><span class="tag">Más de 15 kW</span><h2>Tu suministro es tarifa 3.0TD o superior</h2>' +
+          '<p>Esta calculadora es para tarifa 2.0TD (hasta 15 kW). Para negocios y empresas el estudio lo hacemos a mano, gratis y sin compromiso.</p>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, tengo una tarifa de más de 15 kW y quiero un estudio gratis de mi factura.') + '">' + WA + 'Mándanos tu factura</a></div>';
+    } else if (r.tipo === 'bono') {
+      h = '<div class="verdict"><span class="tag">Tienes bono social</span><h2>Antes de cambiar, háblalo con nosotros</h2>' +
+          '<p>El bono social solo se aplica con las comercializadoras de referencia, así que cambiarte podría hacerte perder el descuento. Te ayudamos a revisar si tu factura está bien.</p>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, tengo bono social y quiero que reviséis mi factura de luz.') + '">' + WA + 'Escríbenos</a></div>';
+    } else {
+      h = '<div class="verdict"><span class="tag">Calculadora en preparación</span><h2>Te hacemos el estudio a mano</h2>' +
+          '<p>Mándanos tu factura por WhatsApp y te decimos si puedes pagar menos, gratis y sin compromiso.</p>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + wa('Hola, quiero un estudio gratis de mi factura de luz.') + '">' + WA + 'Mándanos tu factura</a></div>';
+    }
+    if (r.tipo === 'mejorable' || r.tipo === 'ajustada')
+      h += '<p class="small">Estimación orientativa con los datos que has introducido, comparando con las ofertas que tenemos a fecha ' + fechaTxt(r.fecha) +
+           ', impuesto eléctrico del 5,11 % e IVA del 21 %. No incluye descuentos, servicios añadidos ni otros conceptos de tu factura actual. El ahorro definitivo te lo confirmamos en el estudio, que es gratis.</p>';
+    var res = $('res'); res.innerHTML = h; res.className = 'on';
+    res.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+})();
+</script>
+</body>
+</html>
