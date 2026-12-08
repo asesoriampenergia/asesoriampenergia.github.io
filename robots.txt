@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /informe.html
+Disallow: /plantillas/
+
+Sitemap: https://asesoriampenergia.github.io/sitemap.xml
