@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Informe de ahorro · Asesoría MP Energía</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A273E;--dark:#0E6834;--light:#84B334;--soft:#F3F7F1;--line:#E3EAE0;--muted:#4a5b69}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--navy);background:#eef1f4;line-height:1.5}
+.app{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:20px max(16px,3vw)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.panel h1{font-size:20px;margin-bottom:2px}
+.panel p.h{font-size:13px;color:var(--muted);margin-bottom:14px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #CBD5DD;border-radius:10px;color:var(--navy);background:#fff}
+.f textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;margin:6px 0 12px}
+legend{font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:5px 0}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--dark);flex:none}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:var(--dark);color:#fff;margin-top:8px}
+.btn.alt{background:#fff;color:var(--dark);border:2px solid var(--dark)}
+.tip{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* informe A4 */
+.sheet{background:#fff;width:100%;max-width:794px;aspect-ratio:210/297;margin:0 auto;box-shadow:0 20px 50px rgba(10,39,62,.15);position:relative;overflow:hidden;container-type:inline-size}
+.pg{position:absolute;inset:0;padding:6.5cqw 7cqw;display:flex;flex-direction:column;font-size:1.85cqw}
+.bar{position:absolute;top:0;left:0;right:0;height:1cqw;background:linear-gradient(90deg,var(--navy) 0 60%,var(--dark) 60% 85%,var(--light) 85%)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:3cqw}
+.top img{height:7cqw;width:auto}
+.top .meta{text-align:right;font-size:1.6cqw;color:var(--muted)}
+.top .meta b{display:block;color:var(--navy);font-size:1.9cqw}
+.ttl{margin-top:5cqw;font-size:4.6cqw;font-weight:700;line-height:1.1}
+.ttl span{color:var(--dark)}
+.sub{color:var(--muted);margin-top:1cqw}
+.hero{margin-top:4cqw;background:var(--navy);color:#fff;border-radius:2.4cqw;padding:4cqw;display:grid;grid-template-columns:1.1fr 1fr;gap:3cqw;align-items:center}
+.hero .lbl{font-size:1.7cqw;opacity:.85}
+.hero .big{font-size:8.5cqw;font-weight:700;color:var(--light);line-height:1;margin:.6cqw 0}
+.hero .yr{font-size:2.1cqw}
+.hero .yr b{font-size:2.8cqw}
+.bars .row{margin-bottom:1.8cqw}
+.bars .l{display:flex;justify-content:space-between;font-size:1.7cqw;margin-bottom:.6cqw}
+.bars .l b{font-size:2.1cqw}
+.trk{height:3.6cqw;background:rgba(255,255,255,.1);border-radius:1cqw;overflow:hidden}
+.fil{height:100%;border-radius:1cqw}
+.fil.a{background:#9aa7b1}.fil.b{background:var(--light)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;margin-top:4cqw}
+h3{font-size:2.3cqw;margin-bottom:1.4cqw}
+ul.pts{list-style:none}
+ul.pts li{display:flex;gap:1.4cqw;margin-bottom:1.2cqw;align-items:flex-start}
+ul.pts li i{flex:none;width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--dark);margin-top:.2cqw;position:relative}
+ul.pts li i::after{content:"";position:absolute;left:.85cqw;top:.45cqw;width:.7cqw;height:1.3cqw;border:solid #fff;border-width:0 .4cqw .4cqw 0;transform:rotate(45deg)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.8cqw 2cqw;font-size:1.75cqw}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:600;text-align:right}
+.note{margin-top:3cqw;background:var(--soft);border-left:.8cqw solid var(--light);border-radius:1.2cqw;padding:2cqw 2.4cqw;font-size:1.75cqw}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:2.2cqw;display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.wa{background:var(--dark);color:#fff;border-radius:99px;padding:1.2cqw 2.6cqw;font-weight:700;font-size:2.1cqw;white-space:nowrap}
+.legal{font-size:1.35cqw;color:#7b8a96;margin-top:1.6cqw}
+@media(max-width:860px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .panel{display:none}
+  .app{display:block;padding:0;max-width:none}
+  .sheet{box-shadow:none;width:210mm;max-width:none;height:297mm;aspect-ratio:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<form class="panel" id="f" autocomplete="off">
+  <h1>Informe de ahorro</h1>
+  <p class="h">Rellena los datos del estudio y descárgalo en PDF para mandarlo por WhatsApp. Nada sale de tu móvil ni se guarda.</p>
+  <div class="f"><label for="cli">Cliente (nombre o negocio)</label><input id="cli" value="Bar La Plaza"></div>
+  <div class="two">
+    <div class="f"><label for="tar">Tarifa</label><select id="tar"><option>2.0TD</option><option selected>3.0TD</option><option>6.1TD</option><option>Gas</option></select></div>
+    <div class="f"><label for="fec">Fecha del estudio</label><input id="fec" type="date"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="per">Factura estudiada</label><input id="per" value="noviembre 2026"></div>
+    <div class="f"><label for="dias">Días</label><input id="dias" inputmode="numeric" value="30"></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="act">Pagaba (€)</label><input id="act" inputmode="decimal" value="412,60"></div>
+    <div class="f"><label for="pro">Con la propuesta (€)</label><input id="pro" inputmode="decimal" value="338,90"></div>
+  </div>
+  <fieldset><legend>Qué hemos detectado</legend>
+    <label class="chk"><input type="checkbox" value="Precio de la energía más alto de lo necesario" checked>Precio de la energía alto</label>
+    <label class="chk"><input type="checkbox" value="Potencia contratada mayor de la que usas" checked>Potencia sobredimensionada</label>
+    <label class="chk"><input type="checkbox" value="Servicios añadidos que no necesitas">Servicios añadidos</label>
+    <label class="chk"><input type="checkbox" value="Penalización por excesos de potencia">Excesos de potencia</label>
+    <label class="chk"><input type="checkbox" value="Recargo por energía reactiva">Energía reactiva</label>
+    <label class="chk"><input type="checkbox" value="Permanencia que conviene revisar">Permanencia</label>
+  </fieldset>
+  <div class="f"><label for="otro">Otro punto (opcional)</label><input id="otro" value=""></div>
+  <div class="two">
+    <div class="f"><label for="fijo">Precio de la propuesta</label><select id="fijo"><option>Fijo 12 meses</option><option>Indexado</option><option>Fijo 24 meses</option></select></div>
+    <div class="f"><label for="perm">Permanencia</label><select id="perm"><option>Sin permanencia</option><option>12 meses</option><option>Consultar</option></select></div>
+  </div>
+  <div class="f"><label for="nota">Nota para el cliente (opcional)</label><textarea id="nota">Mismo consumo y misma potencia: solo cambia el contrato. Nosotros hacemos todo el papeleo.</textarea></div>
+  <button class="btn" type="button" id="pdf">Descargar PDF</button>
+  <button class="btn alt" type="button" id="reset">Vaciar para un cliente nuevo</button>
+  <p class="tip">En el móvil: «Descargar PDF» abre la impresión; elige «Guardar como PDF» y compártelo por WhatsApp. Los datos que ves al abrir son de ejemplo.</p>
+</form>
+
+<div><div class="sheet"><div class="pg" id="r"></div></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const t=new Date();$('fec').value=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+const num=v=>{v=String(v||'').trim().replace(/\s|€/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)};
+const eur=(n,d=2)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fdate(iso){if(!iso)return'';const[y,m,d]=iso.split('-');return +d+'/'+ +m+'/'+y}
+function draw(){
+  const a=num($('act').value),p=num($('pro').value),d=num($('dias').value)||30;
+  const ok=a>0&&p>0;const ah=ok?a-p:0,pct=ok?ah/a*100:0,an=ok?ah*365/d:0;
+  const pts=[...document.querySelectorAll('fieldset input:checked')].map(x=>x.value);
+  if($('otro').value.trim())pts.push($('otro').value.trim());
+  const cli=$('cli').value.trim();
+  const wb=ok?Math.max(8,p/a*100):100;
+  $('r').innerHTML=`<div class="bar"></div>
+  <div class="top"><img src="img/logo.png" alt="Asesoría MP Energía"><div class="meta"><b>Estudio de factura</b>${esc(fdate($('fec').value))}</div></div>
+  <div class="ttl">${cli?esc(cli)+', ':''}<span>${ah>0?'puedes pagar menos':'tu factura revisada'}</span></div>
+  <div class="sub">Tarifa ${esc($('tar').value)} · Factura de ${esc($('per').value)} (${esc(String(d))} días)</div>
+  <div class="hero"><div>
+    <div class="lbl">Ahorro en esta factura</div>
+    <div class="big">${ok?(ah>0?'−':'')+eur(Math.abs(ah)):'—'}</div>
+    <div class="yr">${ok&&ah>0?`Un <b>${pct.toLocaleString('es-ES',{maximumFractionDigits:0})}&nbsp;%</b> menos · unos <b>${eur(Math.round(an),0)}</b> al año`:'Rellena los importes'}</div>
+  </div><div class="bars">
+    <div class="row"><div class="l"><span>Lo que pagas ahora</span><b>${ok?eur(a):'—'}</b></div><div class="trk"><div class="fil a" style="width:100%"></div></div></div>
+    <div class="row"><div class="l"><span>Con nuestra propuesta</span><b>${ok?eur(p):'—'}</b></div><div class="trk"><div class="fil b" style="width:${wb}%"></div></div></div>
+  </div></div>
+  <div class="cols"><div><h3>Qué hemos encontrado</h3><ul class="pts">${pts.map(x=>`<li><i></i><span>${esc(x)}</span></li>`).join('')||'<li>Sin incidencias destacables.</li>'}</ul></div>
+  <div><h3>La propuesta</h3><dl class="kv"><dt>Precio</dt><dd>${esc($('fijo').value)}</dd><dt>Permanencia</dt><dd>${esc($('perm').value)}</dd><dt>Corte de luz</dt><dd>Ninguno</dd><dt>Contador</dt><dd>El mismo</dd><dt>Trámites</dt><dd>Los hacemos nosotros</dd></dl>
+  ${$('nota').value.trim()?`<div class="note">${esc($('nota').value.trim())}</div>`:''}</div></div>
+  <div class="foot"><div><b>¿Seguimos?</b> Respóndenos por WhatsApp y lo dejamos hecho.</div><div class="wa">+34 611 82 96 61</div></div>
+  <div class="legal">Estimación con los datos de tu factura de ${esc($('per').value)}, IVA e impuestos incluidos. El ahorro anual supone un consumo parecido durante todo el año; el ahorro real depende de tu consumo. Asesoría MP Energía · asesoriampenergia.github.io</div>`;
+}
+$('f').addEventListener('input',draw);
+$('pdf').addEventListener('click',()=>{const c=$('cli').value.trim();document.title='Estudio de ahorro'+(c?' - '+c:'');window.print();setTimeout(()=>document.title='Informe de ahorro · Asesoría MP Energía',1000)});
+$('reset').addEventListener('click',()=>{['cli','per','act','pro','otro','nota'].forEach(i=>$(i).value='');$('dias').value='30';document.querySelectorAll('fieldset input').forEach(x=>x.checked=false);draw()});
+draw();
+}
+</script>
+</body>
+</html>
