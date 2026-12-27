@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programa de colaboradores: calcula cuánto ganarías · Asesoría MP Energía</title>
-<meta name="description" content="Recomienda a tus clientes y cobra desde 50 € por contrato de luz. Calcula cuánto ganarías. Para inmobiliarias, administradores de fincas, gestorías e instaladores.">
+<meta name="description" content="Recomienda a tus clientes y cobra desde 50 € por contrato de luz. Calcula cuánto ganarías. Hogares, comunidades y grandes consumos. Para inmobiliarias, administradores de fincas, gestorías e instaladores.">
 <meta name="theme-color" content="#0A273E">
 <link rel="canonical" href="https://asesoriampenergia.github.io/colaboradores.html">
 <link rel="icon" href="img/favicon.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Asesoría MP Energía">
 <meta property="og:title" content="Tus clientes ahorran en la luz. Tú cobras por cada contrato.">
-<meta property="og:description" content="Recomienda a tus clientes y cobra desde 50 € por contrato de luz. Calcula cuánto ganarías. Para inmobiliarias, administradores de fincas, gestorías e instaladores.">
+<meta property="og:description" content="Recomienda a tus clientes y cobra desde 50 € por contrato de luz. Calcula cuánto ganarías. Hogares, comunidades y grandes consumos. Para inmobiliarias, administradores de fincas, gestorías e instaladores.">
 <meta property="og:url" content="https://asesoriampenergia.github.io/colaboradores.html">
 <meta property="og:image" content="https://asesoriampenergia.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,6 +97,11 @@ select{width:100%;min-height:46px;margin-top:4px;border:1.5px solid var(--line);
 .r i{height:30px;background:var(--dark);border-radius:0 8px 8px 0}
 .r b{font-size:17px;white-space:nowrap}
 
+.big{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;background:var(--navy);color:#fff;border-radius:24px;padding:34px 38px;margin-top:52px}
+.big h3{font-size:24px}
+.big p{color:#d5dfe5;max-width:620px}
+.big .btn{flex:none}
+
 .para{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 56px;margin-top:36px}
 .faq{max-width:820px;margin-top:24px}
 details{border-bottom:1px solid #d5dfd0;padding:18px 0}
@@ -115,7 +120,7 @@ details p{color:var(--muted);margin-top:10px}
 footer{padding:32px 0 40px;font-size:14px;color:var(--muted)}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
 footer a{color:var(--navy);font-weight:500}
-@media(max-width:940px){nav{display:none}.hero .wrap,.pay{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:940px){.big{flex-direction:column;align-items:flex-start;padding:28px 24px}nav{display:none}.hero .wrap,.pay{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media(max-width:680px){section{padding:60px 0}.hero{padding:40px 0 52px}.steps,.para,.end .wrap{grid-template-columns:minmax(0,1fr);gap:28px}header img{height:34px}.calc{padding:20px 18px}.r{grid-template-columns:minmax(0,1fr);gap:3px}.r i{height:22px}.end img{width:150px;height:150px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -132,8 +137,8 @@ footer a{color:var(--navy);font-weight:500}
 <div class="hero"><div class="wrap">
   <div>
     <h1>Tus clientes ahorran en la luz. <span>Tú cobras por cada contrato.</span></h1>
-    <p class="sub">Recomiéndanos a propietarios, inquilinos, negocios y comunidades. Nosotros hacemos el estudio, el cambio y el papeleo. Tú solo nos pasas el contacto.</p>
-    <p class="from"><b>Desde 50 €</b><span>por contrato de luz, y hasta 1.441 € por una comunidad de propietarios</span></p>
+    <p class="sub">Recomiéndanos a propietarios, comunidades, negocios, naves e industrias. Nosotros hacemos el estudio, el cambio y el papeleo. Tú solo nos pasas el contacto.</p>
+    <p class="from"><b>Desde 50 €</b><span>por contrato de luz, y hasta 1.441 € por una comunidad grande o un negocio de mucho consumo</span></p>
   </div>
   <form class="calc" id="calculadora">
     <h2>Calcula cuánto ganarías</h2>
@@ -156,13 +161,16 @@ footer a{color:var(--navy);font-weight:500}
         <option value="343" selected>Ascensor y garaje (45.000 kWh)</option>
         <option value="645">Grande (85.000 kWh)</option>
       </select></div>
+    <div class="f"><div class="l"><label for="gran">Grandes consumos: naves, industria, hoteles</label><output id="oGran" for="gran">0/año</output></div>
+      <input type="range" id="gran" min="0" max="20" value="0"></div>
     <div class="res" aria-live="polite">
       <div class="t"><span>En un año</span><b id="tot">6.000 €</b></div>
       <div class="d"><span>Hogares y negocios</span><b id="rMes">500 € al mes</b></div>
       <div class="d"><span>Comunidades</span><b id="rCom">0 €</b></div>
+      <div class="d"><span>Grandes consumos, aparte</span><b>hasta 1.441 € cada uno</b></div>
     </div>
     <a class="btn" id="go" href="https://wa.me/34611829661?text=Hola%20Mario%2C%20me%20interesa%20colaborar%20contigo%20%28web%20colaboradores%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Quiero empezar a colaborar</a>
-    <p class="note">Estimación orientativa: 50 € por contrato de luz y 33 € por el de gas, contando solo los contratos que se activan. Cada contrato se cobra una vez.</p>
+    <p class="note">Estimación orientativa: 50 € por contrato de luz y 33 € por el de gas, contando solo los contratos que se activan. Cada contrato se cobra una vez. Los grandes consumos no están sumados en el total, porque su comisión se calcula caso a caso.</p>
   </form>
 </div></div>
 
@@ -182,7 +190,7 @@ footer a{color:var(--navy);font-weight:500}
     <div>
       <div class="unit"><b>Desde 50 €</b><span>por contrato de luz en hogares y pequeños negocios</span></div>
       <div class="unit"><b>Desde 33 €</b><span>por contrato de gas, que se suma al de luz</span></div>
-      <div class="unit"><b>Hasta 1.441 €</b><span>por contrato de luz en comunidades de gran consumo</span></div>
+      <div class="unit"><b>Hasta 1.441 €</b><span>por contrato de luz en comunidades grandes y negocios de mucho consumo</span></div>
     </div>
     <div>
       <h3>Comunidades con ascensor o garaje, según su consumo al año</h3>
@@ -196,6 +204,11 @@ footer a{color:var(--navy);font-weight:500}
       </div>
       <p class="note">Importes de referencia con una tarifa fija para comunidades de más de 15 kW. Según la compañía y la tarifa que más convenga al cliente, puede ser menos o más. ¿Más de 100.000 kWh? Pregúntanos.</p>
     </div>
+  </div>
+  <div class="big">
+    <div><h3>¿Conoces una nave, un hotel o una industria?</h3>
+    <p>Los grandes consumos son los que más comisión pueden dejar: hasta 1.441 € por contrato. Depende de su consumo, su potencia y la tarifa. Mándanos una factura, con permiso del cliente, y te decimos cuánto cobrarías.</p></div>
+    <a class="btn" href="https://wa.me/34611829661?text=Hola%20Mario%2C%20tengo%20un%20cliente%20de%20gran%20consumo%20y%20quiero%20saber%20cu%C3%A1nto%20cobrar%C3%ADa%20%28web%20colaboradores%29" target="_blank" rel="noopener">Consultar un gran consumo</a>
   </div>
 </div></section>
 
@@ -254,6 +267,8 @@ WhatsApp: <a href="https://wa.me/34611829661">+34 611 82 96 61</a></div></footer
     const gas = luz ? +$('gas').value : 0, com = +$('com').value;
     $('tipo').disabled = !com;
     $('oLuz').value = luz + '/mes'; $('oGas').value = gas + '/mes'; $('oCom').value = com + '/año';
+    const gran = +$('gran').value;
+    $('oGran').value = gran + '/año';
     const mes = luz * LUZ + gas * GAS, comunidades = com * $('tipo').value;
     $('tot').textContent = eur(mes * 12 + comunidades);
     $('rMes').textContent = eur(mes) + ' al mes';
@@ -262,15 +277,17 @@ WhatsApp: <a href="https://wa.me/34611829661">+34 611 82 96 61</a></div></footer
     const quien = perfiles[perfil()][0], partes = [];
     if (luz) partes.push(luz + (luz === 1 ? ' contrato' : ' contratos') + ' de luz al mes');
     if (com) partes.push(com + (com === 1 ? ' comunidad' : ' comunidades') + ' al año');
+    if (gran) partes.push(gran + (gran === 1 ? ' gran consumo' : ' grandes consumos') + ' al año');
+    const lista = partes.length > 1 ? partes.slice(0, -1).join(', ') + ' y ' + partes.at(-1) : partes[0];
     const texto = 'Hola Mario, me interesa colaborar contigo.' + (quien ? ' Soy ' + quien + '.' : '') +
-      (partes.length ? ' Calculo que podría pasarte ' + partes.join(' y ') + ', más o menos.' : '') + ' (web colaboradores)';
+      (partes.length ? ' Calculo que podría pasarte ' + lista + ', más o menos.' : '') + ' (web colaboradores)';
     $('go').href = 'https://wa.me/34611829661?text=' + encodeURIComponent(texto);
   }
   $('calculadora').addEventListener('submit', e => e.preventDefault());
   $('calculadora').addEventListener('input', e => {
     if (e.target.name === 'p') {
       const [, luz, gas, com] = perfiles[perfil()];
-      $('luz').value = luz; $('gas').max = luz; $('gas').value = gas; $('com').value = com;
+      $('luz').value = luz; $('gas').max = luz; $('gas').value = gas; $('com').value = com; $('gran').value = 0;
     }
     calcular();
   });
