@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Zona de asesores · Asesoría MP Energía</title>
+<meta name="theme-color" content="#0A273E">
+<link rel="icon" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="login">
+  <form id="f" autocomplete="on">
+    <img src="../img/logo.png" alt="Asesoría MP Energía">
+    <h1>Zona de asesores</h1>
+    <p>Entra para ver el mapa de negocios de tu zona.</p>
+    <label for="u">Usuario</label>
+    <input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="p">Contraseña</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <label class="ck"><input type="checkbox" id="rec"> Recordarme en este dispositivo</label>
+    <p id="err" role="alert"></p>
+    <button class="btn" id="go">Entrar</button>
+    <p class="mini">¿No tienes acceso? <a href="https://wa.me/34611829661?text=Hola%20Mario%2C%20quiero%20acceso%20al%20mapa%20de%20asesores">Pídeselo a Mario por WhatsApp</a></p>
+  </form>
+</main>
+<div id="app" hidden>
+  <header>
+    <b>Mapa de captación</b>
+    <span id="who"></span>
+    <button id="out">Salir</button>
+  </header>
+  <aside id="side">
+    <div id="filters">
+      <div class="row2">
+        <div><label for="prov">Provincia</label><select id="prov"></select></div>
+        <div><label for="muni">Municipio</label><select id="muni"></select></div>
+      </div>
+      <label for="q">Buscar por nombre o calle</label>
+      <input id="q" type="search" placeholder="Ej.: panadería, polígono…">
+      <fieldset><legend>Consumo esperado</legend><div class="chips" id="cons"></div></fieldset>
+      <fieldset><legend>Tipo de negocio <button type="button" id="all">Todos</button></legend><div class="chips" id="grp"></div></fieldset>
+      <label for="est">Mi seguimiento</label><select id="est"></select>
+      <label class="ck"><input type="checkbox" id="tel"> Solo con teléfono</label>
+      <label class="ck"><input type="checkbox" id="cad"> Incluir grandes cadenas</label>
+      <p class="mini">El consumo es una estimación por tipo de negocio, no un dato del suministro. Los datos vienen de directorios públicos: puede haber locales cerrados o cambiados.</p>
+    </div>
+    <div id="res"><p id="count" aria-live="polite"></p><ul id="list"></ul></div>
+  </aside>
+  <div id="mapbox"><div id="map"></div>
+    <button id="near" class="float">Cerca de mí</button>
+    <section id="card" hidden aria-label="Ficha del negocio"></section>
+    <div id="load" role="status" hidden>Cargando negocios…</div>
+  </div>
+  <nav id="tabs"><button data-v="map" class="on">Mapa</button><button data-v="list">Lista</button><button data-v="filters">Filtros</button></nav>
+</div>
+<noscript>Esta página necesita JavaScript.</noscript>
+<script src="lib/leaflet.js"></script>
+<script src="lib/supercluster.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
