@@ -169,4 +169,5 @@ header button{background:none;border:1px solid #5d7486;border-radius:999px;paddi
 #tabs{grid-template-columns:repeat(4,1fr)}#ley{left:8px;top:8px}#app[data-v=crm] #mapbox{visibility:hidden}
 #crmv{width:100%}.ch>div{width:100%}#crmv button{flex:1;padding:0 4px;font-size:14px}.cf{flex-wrap:wrap}.cf input{flex:1 0 100%}.cf select{flex:1;width:auto}#hoja,#csv{display:none}
 .emb{display:flex;overflow-x:auto;gap:8px;margin-left:-14px;margin-right:-14px;padding:0 14px 4px}.emb button{flex:0 0 132px;padding:12px}.emb b{font-size:24px}
+.pan{padding:14px}.fb{padding:16px 18px 28px}}
 @media(min-width:821px){#side{grid-area:2/1}#mapbox{grid-area:2/2}}
