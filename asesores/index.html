@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Zona de asesores · Asesoría MP Energía</title>
 <meta name="theme-color" content="#0A273E">
 <link rel="icon" href="../img/favicon.png">
@@ -31,7 +31,8 @@
 </main>
 <div id="app" hidden>
   <header>
-    <b>Mapa de captación</b>
+    <b>Zona de asesores</b>
+    <div id="modo" role="group" aria-label="Vista"><button data-v="map" class="on">Mapa</button><button data-v="crm">Mi CRM</button></div>
     <span id="who"></span>
     <button id="out">Salir</button>
   </header>
@@ -45,7 +46,7 @@
       <input id="q" type="search" placeholder="Ej.: panadería, polígono…">
       <fieldset><legend>Consumo esperado</legend><div class="chips" id="cons"></div></fieldset>
       <fieldset><legend>Tipo de negocio <button type="button" id="all">Todos</button></legend><div class="chips" id="grp"></div></fieldset>
-      <label for="est">Mi seguimiento</label><select id="est"></select>
+      <label for="est">Seguimiento</label><select id="est"></select>
       <label class="ck"><input type="checkbox" id="tel"> Solo con teléfono</label>
       <label class="ck"><input type="checkbox" id="cad"> Incluir grandes cadenas</label>
       <p class="mini">El consumo es una estimación por tipo de negocio, no un dato del suministro. Los datos vienen de directorios públicos: puede haber locales cerrados o cambiados.</p>
@@ -55,13 +56,25 @@
   <div id="mapbox"><div id="map"></div>
     <button id="near" class="float">Cerca de mí</button>
     <section id="card" hidden aria-label="Ficha del negocio"></section>
+    <details id="ley" open><summary>Leyenda</summary><div id="leyc"></div></details>
     <div id="load" role="status" hidden>Cargando negocios…</div>
   </div>
-  <nav id="tabs"><button data-v="map" class="on">Mapa</button><button data-v="list">Lista</button><button data-v="filters">Filtros</button></nav>
+  <section id="crm" hidden aria-label="CRM">
+    <div class="ch">
+      <div><h2 id="crmt">Mi CRM</h2><p id="sync" role="status"></p></div>
+      <div id="crmv" role="group" aria-label="Sección del CRM"><button data-c="resumen">Resumen</button><button data-c="contactos">Contactos</button><button data-c="tablero">Tablero</button><button data-c="agenda">Agenda</button></div>
+    </div>
+    <div class="cf"><input id="crmq" type="search" aria-label="Buscar en el CRM" placeholder="Buscar negocio, persona, municipio o nota…"><select id="crma" aria-label="Asesor" hidden></select><button type="button" id="csv">Descargar en Excel</button><a id="hoja" target="_blank" rel="noopener noreferrer" hidden>Hoja de datos</a></div>
+    <div id="crmb"></div>
+  </section>
+  <div id="velo" hidden></div>
+  <aside id="ficha" role="dialog" aria-modal="true" aria-labelledby="fn" hidden></aside>
+  <nav id="tabs"><button data-v="map" class="on">Mapa</button><button data-v="list">Lista</button><button data-v="filters">Filtros</button><button data-v="crm">CRM</button></nav>
 </div>
 <noscript>Esta página necesita JavaScript.</noscript>
 <script src="lib/leaflet.js"></script>
 <script src="lib/supercluster.min.js"></script>
+<script src="crm.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

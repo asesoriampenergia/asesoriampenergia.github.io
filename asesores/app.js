@@ -2,10 +2,12 @@
 const $=i=>document.getElementById(i), enc=new TextEncoder(), dec=new TextDecoder();
 const un=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const GR=['Bares y restaurantes','Panaderías y heladerías','Alimentación y supermercados','Hoteles y alojamientos','Gimnasios y piscinas','Peluquería y estética','Lavanderías','Talleres y automoción','Gasolineras','Industria y fábricas','Naves, almacenes y mayoristas','Agro y bodegas','Clínicas y farmacias','Residencias y hospitales','Colegios y academias','Ocio y eventos','Tiendas y comercio'];
-const CO=['','Bajo','Medio','Alto','Muy alto'], COL=['','#6b7f8e','#2b7bbb','#d97706','#b91c3c'];
-const ES=['Sin visitar','Visitado','Volver','Interesado','Cliente','Descartado'];
+// El color indica el seguimiento. El consumo se ve en el tamaño y en lo oscuro del punto, siempre en gris azulado.
+const CO=['','Bajo','Medio','Alto','Muy alto'], COL=['','#a5b4c0','#7389a0','#44607a','#0A273E'], RA=[0,5.5,7,8.5,10];
+const ES=['Sin contactar','Contactado','Volver a contactar','Interesado','Cliente','Descartado','Lo lleva otro asesor'];
+const EC=['','#1668c7','#f0a000','#8b3fd9','#15803d','#c81e3a','#5b5148'], EI=['','✓','↻','★','€','×','•'];
 const KEY='mp-asesores';
-let me,user,D,F=[],notes={},map,layer,sc,canvas,here=null,hereDot,sel=null;
+let me,user,D,F=[],map,layer,sc,canvas,here=null,hereDot,sel=null;
 const gs=new Set(), cs=new Set();
 
 /* ---------- Acceso: la contraseña descifra las claves de las provincias; no hay nada legible sin ella ---------- */
@@ -27,7 +29,7 @@ $('f').addEventListener('submit',async ev=>{
   }catch{$('err').textContent='No se ha podido conectar. Revisa tu conexión y vuelve a intentarlo.'}
   $('go').disabled=false;$('go').textContent='Entrar';
 });
-function out(){localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);location.reload()}
+function out(){if(window.CRM&&CRM.pendientes()&&!confirm('Hay cambios sin guardar en el CRM porque no hay conexión. Se enviarán cuando vuelvas a entrar en este dispositivo. ¿Salir?'))return;localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);location.reload()}
 $('out').onclick=out;
 (async()=>{
   let s;try{s=JSON.parse(localStorage.getItem(KEY)||sessionStorage.getItem(KEY))}catch{}
@@ -38,7 +40,7 @@ $('out').onclick=out;
 
 /* ---------- Mapa ---------- */
 function start(s){
-  me=s;user='mp-notas:'+s.u;try{notes=JSON.parse(localStorage.getItem(user))||{}}catch{}
+  me=s;user='mp-notas:'+s.u;CRM.start(s)
   $('login').hidden=true;$('app').hidden=false;$('who').textContent=s.n;
   map=L.map('map',{zoomControl:false,preferCanvas:true,maxZoom:19}).setView([40,-4],6);
   L.control.zoom({position:'bottomleft'}).addTo(map);
@@ -48,7 +50,7 @@ function start(s){
   const ps=Object.keys(s.p).sort((a,b)=>a.localeCompare(b,'es'));
   fill($('prov'),ps.map(p=>[p,p]));
   const last=localStorage.getItem(user+':prov');$('prov').value=ps.includes(last)?last:ps.includes('Badajoz')?'Badajoz':ps[0];
-  fill($('est'),[['','Todos'],...ES.map((e,i)=>[i,e])]);
+  fill($('est'),[['','Todos'],['c','Ya contactados'],...ES.map((e,i)=>[i,e])]);if(innerWidth<821)$('ley').open=false;
   CO.forEach((c,i)=>i&&chip($('cons'),c,cs,i,COL[i]));
   GR.forEach((g,i)=>chip($('grp'),g,gs,i));
   loadProv();
@@ -61,6 +63,13 @@ function chip(box,t,set,v,col){
 }
 function dot(c){const d=document.createElement('i');d.className='dot';d.style.background=c;return d}
 $('all').onclick=()=>{gs.clear();document.querySelectorAll('#grp button').forEach(b=>b.setAttribute('aria-pressed','false'));apply()};
+/* Desde el CRM: abre la provincia si hace falta y enseña la ficha */
+async function irA(id,prov){
+  if(!me.p[prov])return;view('map');
+  if($('prov').value!==prov||!D){$('prov').value=prov;await loadProv()}
+  ['q','muni','est'].forEach(i=>$(i).value='');gs.clear();cs.clear();document.querySelectorAll('.chips button[aria-pressed=true]').forEach(b=>b.closest('#filters')&&b.setAttribute('aria-pressed','false'));$('tel').checked=false;$('cad').checked=true;apply();
+  const d=D.find(x=>x.id===id);if(d){map.setView([d.y,d.x],17);open(d)}
+}
 let turn=0;
 async function loadProv(){
   const n=$('prov').value,p=me.p[n],my=++turn;closeCard();$('load').hidden=false;$('load').textContent='Cargando negocios…';
@@ -76,17 +85,17 @@ async function loadProv(){
     const mc={};D.forEach(d=>mc[d.m]=(mc[d.m]||0)+1);
     fill($('muni'),[['','Todos'],...Object.keys(mc).sort((a,b)=>a.localeCompare(b,'es')).map(m=>[m,m])]);
     localStorage.setItem(user+':prov',n);
-    map.fitBounds([[p.b[0],p.b[1]],[p.b[2],p.b[3]]]);apply();$('load').hidden=true;
+    CRM.adopt(D,n);map.fitBounds([[p.b[0],p.b[1]],[p.b[2],p.b[3]]]);apply();$('load').hidden=true;
   }catch{if(my===turn)$('load').textContent='No se han podido cargar los negocios. Recarga la página.'}
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const st=d=>notes[d.id]?.e||0;
+const st=d=>CRM.estado(d.id);
 function apply(){
   if(!D)return;
   const m=$('muni').value,q=norm($('q').value).split(/\s+/).filter(Boolean),e=$('est').value,t=$('tel').checked,cad=$('cad').checked;
-  F=D.filter(d=>(!m||d.m===m)&&(!gs.size||gs.has(d.g))&&(!cs.size||cs.has(d.c))&&(!t||d.tel)&&(cad||!d.cad)&&(e===''?st(d)!==5:st(d)===+e)&&q.every(w=>d.s.includes(w)));
-  sc=new Supercluster({radius:64,maxZoom:15,minPoints:4}).load(F.map((d,i)=>({type:'Feature',properties:{i},geometry:{type:'Point',coordinates:[d.x,d.y]}})));
-  draw();
+  F=D.filter(d=>(!m||d.m===m)&&(!gs.size||gs.has(d.g))&&(!cs.size||cs.has(d.c))&&(!t||d.tel)&&(cad||!d.cad)&&(e===''||(e==='c'?st(d)>0:st(d)===+e))&&q.every(w=>d.s.includes(w)));
+  sc=new Supercluster({radius:64,maxZoom:15,minPoints:4}).load(F.flatMap((d,i)=>st(d)?[]:[{type:'Feature',properties:{i},geometry:{type:'Point',coordinates:[d.x,d.y]}}]));
+  legend();draw();
 }
 function draw(){
   if(!sc)return;layer.clearLayers();
@@ -95,11 +104,15 @@ function draw(){
     const [x,y]=f.geometry.coordinates,p=f.properties;
     if(p.cluster){const n=p.point_count,s=n<50?34:n<500?42:n<5000?50:58;
       L.marker([y,x],{icon:L.divIcon({className:'cl',html:n<1000?''+n:(n/1000).toFixed(n<1e4?1:0).replace('.',',')+' mil',iconSize:[s,s]}),title:n+' negocios',keyboard:false}).on('click',()=>map.setView([y,x],Math.min(18,sc.getClusterExpansionZoom(p.cluster_id)))).addTo(layer);
-    }else{const d=F[p.i],e=st(d);
-      L.circleMarker([y,x],{renderer:canvas,radius:sel===d?11:8,weight:sel===d||e?3.5:2,color:sel===d?'#0A273E':e?'#84B334':'#fff',fillColor:COL[d.c],fillOpacity:1}).bindTooltip(document.createTextNode(d.n).textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).on('click',()=>open(d)).addTo(layer);}
+    }else{const d=F[p.i];
+      L.circleMarker([y,x],{renderer:canvas,radius:RA[d.c]+(sel===d?3:0),weight:sel===d?3.5:2,color:sel===d?'#84B334':'#fff',fillColor:COL[d.c],fillOpacity:1}).bindTooltip(esc(d.n)).on('click',()=>open(d)).addTo(layer);}
   }
+  // Los ya contactados nunca se agrupan: se ven siempre, con el color de su seguimiento
+  for(const d of F){const e=st(d);if(e&&b.contains([d.y,d.x]))
+    L.marker([d.y,d.x],{icon:L.divIcon({className:'pin'+(sel===d?' sel':''),html:`<i style="background:${EC[e]}">${EI[e]}</i>`,iconSize:[28,28]}),zIndexOffset:1000,alt:d.n+', '+ES[e]}).bindTooltip(esc(d.n)+' · '+ES[e]).on('click',()=>open(d)).addTo(layer)}
   list();
 }
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const nf=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
 function list(){
   const b=map.getBounds(),c=here||map.getCenter(),kx=Math.cos(c.lat*Math.PI/180),v=[];
@@ -109,32 +122,48 @@ function list(){
   $('list').replaceChildren(...v.slice(0,100).map(d=>{
     const li=document.createElement('li'),bt=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');
     n.textContent=d.n;s.textContent=[d.t||GR[d.g],d.m,here&&(d.d<1?Math.round(d.d*1000)+' m':d.d.toFixed(1).replace('.',',')+' km'),st(d)&&ES[st(d)]].filter(Boolean).join(' · ');
-    bt.append(dot(COL[d.c]),n,s);bt.onclick=()=>{view('map');map.setView([d.y,d.x],Math.max(17,map.getZoom()));open(d)};li.append(bt);return li}));
+    bt.append(dot(st(d)?EC[st(d)]:COL[d.c]),n,s);bt.onclick=()=>{view('map');map.setView([d.y,d.x],Math.max(17,map.getZoom()));open(d)};li.append(bt);return li}));
+}
+function legend(){
+  const n=Array(ES.length).fill(0);for(const d of D)n[st(d)]++;
+  const row=(m,t,c)=>el('p',{},m,el('span',{},t),...(c==null?[]:[el('b',{},nf(c))]));
+  const pt=c=>{const i=dot(COL[c]);i.style.width=i.style.height=RA[c]*2+'px';return el('span',{className:'lp'},i)};
+  const pin=e=>{const i=el('i',{},EI[e]);i.style.background=EC[e];return el('span',{className:'pin lp'},i)};
+  $('leyc').replaceChildren(el('h3',{},'Seguimiento'),...ES.slice(1,me.a?6:7).map((t,i)=>row(pin(i+1),t,n[i+1])),el('h3',{},'Sin contactar, por consumo'),...[4,3,2,1].map(c=>row(pt(c),CO[c])));
 }
 /* ---------- Ficha ---------- */
 function el(t,p,...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
 function open(d){
-  sel=d;const c=$('card'),q=encodeURIComponent(`${d.n} ${d.a} ${d.m}`),nt=notes[d.id]||{};
+  if(sel&&sel!==d)CRM.flush();
+  sel=d;const c=$('card'),q=encodeURIComponent(`${d.n} ${d.a} ${d.m}`),nt=CRM.get(d.id)||{},otro=st(d)===6;
   const ext={target:'_blank',rel:'noopener noreferrer'},act=el('div',{className:'act'});
   if(d.tel)act.append(el('a',{className:'m',href:'tel:+34'+d.tel},'Llamar'));
   act.append(el('a',{href:`https://www.google.com/maps/dir/?api=1&destination=${d.y},${d.x}`,...ext},'Cómo llegar'),el('a',{href:'https://www.google.com/maps/search/?api=1&query='+q,...ext},'Ver en Google'));
-  const se=el('select',{id:'ce'});fill(se,ES.map((e,i)=>[i,e]));se.value=nt.e||0;
-  const ta=el('textarea',{id:'cn',placeholder:'Persona de contacto, cuándo volver…',value:nt.t||''});
-  const wa=el('a',{className:'wa',...ext},'Pasar a Mario por WhatsApp');
-  const up=()=>{
-    if(+se.value||ta.value.trim())notes[d.id]={e:+se.value,t:ta.value.trim()};else delete notes[d.id];
-    localStorage.setItem(user,JSON.stringify(notes));
-    wa.href='https://wa.me/34611829661?text='+encodeURIComponent(`Hola Mario, soy ${me.n}.\n${d.n} (${d.t||GR[d.g]})\n${[d.a,d.m].filter(Boolean).join(', ')}${d.tel?'\nTel. '+d.tel:''}\nEstado: ${ES[+se.value]}${ta.value.trim()?'\nNota: '+ta.value.trim():''}`)};
-  up();se.onchange=()=>{up();apply()};ta.oninput=up;
+  const pie=[];
+  if(otro)pie.push(el('p',{className:'c'},dot(EC[6]),'Ya lo lleva otro asesor'),el('p',{className:'mini'},'Para no pisaros, este negocio no se puede editar. Si crees que es un error, díselo a Mario.'));
+  else{
+    const se=el('select',{id:'ce'});fill(se,ES.slice(0,6).map((e,i)=>[i,e]));se.value=nt.e||0;
+    const ta=el('textarea',{id:'cn',maxLength:1000,placeholder:'Qué te han dicho, cuándo volver…',value:nt.t||''});
+    const px=el('input',{id:'cp',type:'date',value:nt.px||''});
+    const wa=el('a',{className:'wa',...ext},'Avisar a Mario por WhatsApp');
+    const wh=()=>{wa.href='https://wa.me/34611829661?text='+encodeURIComponent(`Hola Mario, soy ${me.n}.\n${d.n} (${d.t||GR[d.g]})\n${[d.a,d.m].filter(Boolean).join(', ')}${d.tel?'\nTel. '+d.tel:''}\nSeguimiento: ${ES[+se.value]}${ta.value.trim()?'\nNota: '+ta.value.trim():''}`)};
+    const mas=el('button',{type:'button',className:'mas',hidden:!CRM.get(d.id),onclick:()=>CRM.ficha(d.id)},'Abrir la ficha en el CRM');
+    const up=(c,espera)=>{const antes=st(d);if(!+se.value&&(ta.value.trim()||px.value))se.value=1; // una nota o una cita ya cuentan como contacto
+      CRM.set(d.id,{e:+se.value,...c},espera,CRM.base(d,$('prov').value));mas.hidden=false;wh();if(st(d)!==antes)apply()};
+    wh();
+    se.onchange=()=>up({},0);ta.oninput=()=>up({t:ta.value.trim()},1500);px.onchange=()=>up({px:px.value},0);ta.onblur=()=>CRM.flush();
+    pie.push(el('label',{htmlFor:'ce'},'Seguimiento'),se,el('label',{htmlFor:'cp'},'Próxima acción'),px,el('label',{htmlFor:'cn'},'Notas'),ta,el('p',{id:'cs',className:'mini',role:'status'}),mas);
+    if(me.a&&nt.w&&!nt.m)pie.push(el('p',{className:'mini'},'Lo lleva '+nt.w));
+    if(!me.a)pie.push(wa);
+  }
   c.replaceChildren(el('button',{className:'x',ariaLabel:'Cerrar',onclick:closeCard},'×'),el('h2',{},d.n),el('p',{},d.t||GR[d.g]),
     el('p',{},[d.a,d.cp,d.m].filter(Boolean).join(', ')),el('p',{className:'c'},dot(COL[d.c]),'Consumo esperado: '+CO[d.c].toLowerCase()),
     ...(d.tel?[el('p',{},'Tel. '+String(d.tel).replace(/(\d{3})(?=\d)/g,'$1 '))]:[]),
     ...(d.w?[el('p',{},el('a',{href:'https://'+d.w,...ext},d.w))]:[]),act,
-    ...(d.tel?[el('p',{className:'mini'},'La ley prohíbe llamar en frío para vender luz a personas físicas. Si es autónomo o no lo sabes, ve en persona.')]:[]),
-    el('label',{htmlFor:'ce'},'Mi seguimiento'),se,el('label',{htmlFor:'cn'},'Notas (se guardan solo en este dispositivo)'),ta,wa);
-  c.hidden=false;c.scrollTop=0;draw();
+    ...(d.tel?[el('p',{className:'mini'},'La ley prohíbe llamar en frío para vender luz a personas físicas. Si es autónomo o no lo sabes, ve en persona.')]:[]),...pie);
+  c.hidden=false;c.scrollTop=0;CRM.pinta();draw();
 }
-function closeCard(){sel=null;$('card').hidden=true;draw()}
+function closeCard(){CRM.flush();sel=null;$('card').hidden=true;draw()}
 /* ---------- Controles ---------- */
 $('prov').onchange=()=>{here=null;hereDot&&hereDot.remove();loadProv()};
 $('muni').onchange=()=>{apply();if(F.length&&$('muni').value)map.fitBounds(F.map(d=>[d.y,d.x]),{maxZoom:16,padding:[20,20]});else if(!$('muni').value){const b=me.p[$('prov').value].b;map.fitBounds([[b[0],b[1]],[b[2],b[3]]])}};
@@ -146,5 +175,5 @@ $('near').onclick=()=>{
   navigator.geolocation?.getCurrentPosition(p=>{here=L.latLng(p.coords.latitude,p.coords.longitude);hereDot=L.circleMarker(here,{radius:9,weight:4,color:'#fff',fillColor:'#1a73e8',fillOpacity:1}).bindTooltip('Estás aquí').addTo(map);$('near').textContent='Quitar mi posición';map.setView(here,16)},
   ()=>{$('near').textContent='Activa la ubicación y prueba otra vez'},{enableHighAccuracy:true,timeout:12000});
 };
-function view(v){$('app').dataset.v=v;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='map')map.invalidateSize()}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+function view(v){$('app').dataset.v=v;$('crm').hidden=v!=='crm';if(v==='crm'){closeCard();CRM.pintaCRM();CRM.sync()}document.querySelectorAll('#modo button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='crm')===(v==='crm')));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='map')map.invalidateSize()}
+document.querySelectorAll('#tabs button,#modo button').forEach(b=>b.onclick=()=>view(b.dataset.v));
