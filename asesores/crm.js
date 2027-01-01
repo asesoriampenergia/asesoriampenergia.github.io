@@ -85,7 +85,7 @@ const CRM=(()=>{
   const vivo=r=>r.e>=1&&r.e<=3;
   const fecha=f=>f?new Date(f).toLocaleDateString('es-ES',{day:'numeric',month:'short',...(new Date(f).getFullYear()!==new Date().getFullYear()&&{year:'numeric'})}):'';
   const cita=px=>!px?'':px===hoy()?'Hoy':px===mas(1)?'Mañana':px===mas(-1)?'Ayer':fecha(px+'T12:00');
-  const tf=t=>String(t).replace(/(\d{3})(?=\d)/g,'$1 ');
+  const tf=t=>!/^\d{9}$/.test(t)?String(t):String(t).replace(/(\d{3})(?=\d)/g,'$1 ');
   const marca=e=>{const i=el('i',{className:'mk'},EI[e]||'');i.style.background=EC[e]||'#a5b4c0';return i};
   const ini=n=>n.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
   const av=n=>el('span',{className:'av',title:n},ini(n));
