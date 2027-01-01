@@ -143,15 +143,16 @@ function open(d){
   if(otro)pie.push(el('p',{className:'c'},dot(EC[6]),'Ya lo lleva otro asesor'),el('p',{className:'mini'},'Para no pisaros, este negocio no se puede editar. Si crees que es un error, díselo a Mario.'));
   else{
     const se=el('select',{id:'ce'});fill(se,ES.slice(0,6).map((e,i)=>[i,e]));se.value=nt.e||0;
-    const ta=el('textarea',{id:'cn',maxLength:1000,placeholder:'Persona de contacto, cuándo volver…',value:nt.t||''});
+    const ta=el('textarea',{id:'cn',maxLength:1000,placeholder:'Qué te han dicho, cuándo volver…',value:nt.t||''});
+    const px=el('input',{id:'cp',type:'date',value:nt.px||''});
     const wa=el('a',{className:'wa',...ext},'Avisar a Mario por WhatsApp');
     const wh=()=>{wa.href='https://wa.me/34611829661?text='+encodeURIComponent(`Hola Mario, soy ${me.n}.\n${d.n} (${d.t||GR[d.g]})\n${[d.a,d.m].filter(Boolean).join(', ')}${d.tel?'\nTel. '+d.tel:''}\nSeguimiento: ${ES[+se.value]}${ta.value.trim()?'\nNota: '+ta.value.trim():''}`)};
-    const up=espera=>{CRM.set(d,+se.value,ta.value.trim(),espera);wh()};
+    const mas=el('button',{type:'button',className:'mas',hidden:!CRM.get(d.id),onclick:()=>CRM.ficha(d.id)},'Abrir la ficha en el CRM');
+    const up=(c,espera)=>{const antes=st(d);if(!+se.value&&(ta.value.trim()||px.value))se.value=1; // una nota o una cita ya cuentan como contacto
+      CRM.set(d.id,{e:+se.value,...c},espera,CRM.base(d,$('prov').value));mas.hidden=false;wh();if(st(d)!==antes)apply()};
     wh();
-    se.onchange=()=>{up(0);apply()};
-    ta.oninput=()=>{const antes=st(d);if(+se.value===0&&ta.value.trim())se.value=1;up(1500);if(st(d)!==antes)apply()}; // una nota ya cuenta como contacto
-    ta.onblur=()=>CRM.flush();
-    pie.push(el('label',{htmlFor:'ce'},'Seguimiento'),se,el('label',{htmlFor:'cn'},'Notas'),ta,el('p',{id:'cs',className:'mini',role:'status'}));
+    se.onchange=()=>up({},0);ta.oninput=()=>up({t:ta.value.trim()},1500);px.onchange=()=>up({px:px.value},0);ta.onblur=()=>CRM.flush();
+    pie.push(el('label',{htmlFor:'ce'},'Seguimiento'),se,el('label',{htmlFor:'cp'},'Próxima acción'),px,el('label',{htmlFor:'cn'},'Notas'),ta,el('p',{id:'cs',className:'mini',role:'status'}),mas);
     if(me.a&&nt.w&&!nt.m)pie.push(el('p',{className:'mini'},'Lo lleva '+nt.w));
     if(!me.a)pie.push(wa);
   }
@@ -174,5 +175,5 @@ $('near').onclick=()=>{
   navigator.geolocation?.getCurrentPosition(p=>{here=L.latLng(p.coords.latitude,p.coords.longitude);hereDot=L.circleMarker(here,{radius:9,weight:4,color:'#fff',fillColor:'#1a73e8',fillOpacity:1}).bindTooltip('Estás aquí').addTo(map);$('near').textContent='Quitar mi posición';map.setView(here,16)},
   ()=>{$('near').textContent='Activa la ubicación y prueba otra vez'},{enableHighAccuracy:true,timeout:12000});
 };
-function view(v){$('app').dataset.v=v;$('crm').hidden=v!=='crm';if(v==='crm'){CRM.lista();CRM.sync()}document.querySelectorAll('#modo button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='crm')===(v==='crm')));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='map')map.invalidateSize()}
+function view(v){$('app').dataset.v=v;$('crm').hidden=v!=='crm';if(v==='crm'){closeCard();CRM.pintaCRM();CRM.sync()}document.querySelectorAll('#modo button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='crm')===(v==='crm')));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='map')map.invalidateSize()}
 document.querySelectorAll('#tabs button,#modo button').forEach(b=>b.onclick=()=>view(b.dataset.v));

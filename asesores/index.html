@@ -31,7 +31,7 @@
 </main>
 <div id="app" hidden>
   <header>
-    <b>Mapa de captación</b>
+    <b>Zona de asesores</b>
     <div id="modo" role="group" aria-label="Vista"><button data-v="map" class="on">Mapa</button><button data-v="crm">Mi CRM</button></div>
     <span id="who"></span>
     <button id="out">Salir</button>
@@ -60,12 +60,15 @@
     <div id="load" role="status" hidden>Cargando negocios…</div>
   </div>
   <section id="crm" hidden aria-label="CRM">
-    <div class="ch"><h2 id="crmt">Mi CRM</h2><p id="sync" role="status"></p><a id="hoja" target="_blank" rel="noopener noreferrer" hidden>Abrir la hoja de cálculo</a><button type="button" id="csv">Descargar en Excel</button></div>
-    <div class="chips" id="crme"></div>
-    <div class="cf"><input id="crmq" type="search" aria-label="Buscar en el CRM" placeholder="Buscar negocio, municipio o nota…"><select id="crma" aria-label="Asesor" hidden></select></div>
-    <p id="crmn" aria-live="polite"></p>
-    <ul id="crml"></ul>
+    <div class="ch">
+      <div><h2 id="crmt">Mi CRM</h2><p id="sync" role="status"></p></div>
+      <div id="crmv" role="group" aria-label="Sección del CRM"><button data-c="resumen">Resumen</button><button data-c="contactos">Contactos</button><button data-c="tablero">Tablero</button><button data-c="agenda">Agenda</button></div>
+    </div>
+    <div class="cf"><input id="crmq" type="search" aria-label="Buscar en el CRM" placeholder="Buscar negocio, persona, municipio o nota…"><select id="crma" aria-label="Asesor" hidden></select><button type="button" id="csv">Descargar en Excel</button><a id="hoja" target="_blank" rel="noopener noreferrer" hidden>Hoja de datos</a></div>
+    <div id="crmb"></div>
   </section>
+  <div id="velo" hidden></div>
+  <aside id="ficha" role="dialog" aria-modal="true" aria-labelledby="fn" hidden></aside>
   <nav id="tabs"><button data-v="map" class="on">Mapa</button><button data-v="list">Lista</button><button data-v="filters">Filtros</button><button data-v="crm">CRM</button></nav>
 </div>
 <noscript>Esta página necesita JavaScript.</noscript>
